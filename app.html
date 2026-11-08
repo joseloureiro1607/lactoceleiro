@@ -5987,10 +5987,10 @@ function gerarLinhasExportOvelha(dataIni, dataFim) {
 function gerarLinhasExportCabra(dataIni, dataFim) {
   var lista = getProdutosQueijo().filter(function(p){ return p.tipo === 'cabra' && _dataDentroIntervalo(p.data, dataIni, dataFim); });
   lista.sort(function(a,b){ return (a.data||'').localeCompare(b.data||''); });
-  var TOTAL = 31;
+  var TOTAL = 40;   // 08-11-2026: coluna AN (índice 39) = nº de queijos P 500g
   var h1 = _linhaHeaderExport({0:'Lote Queijo',1:'Dia Produção',2:'Matéria Prima'}, TOTAL);
   var h2 = _linhaHeaderExport({2:'Leite',13:'COALHO',16:'Sal',19:'Cloreto de Cálcio',22:'Fermento',25:'Nº Unidades',27:'Tara Caixas',28:'Peso Bruto',29:'Peso Líquido'}, TOTAL);
-  var h3 = _linhaHeaderExport({2:'Lote',3:'Qtd.',4:'Lote',5:'Qtd.',6:'Lote',7:'Qtd.',8:'Lote',9:'Qtd.',10:'Lote',11:'Qtd.',12:'Total',13:'Lote',14:'Val',15:'Qtd.',16:'Lote',17:'Val',18:'Qtd.',19:'Lote',20:'Val',21:'Qtd.',22:'Lote',23:'Val',24:'Qtd.',25:'G',26:'PPP',30:'rendimento'}, TOTAL);
+  var h3 = _linhaHeaderExport({2:'Lote',3:'Qtd.',4:'Lote',5:'Qtd.',6:'Lote',7:'Qtd.',8:'Lote',9:'Qtd.',10:'Lote',11:'Qtd.',12:'Total',13:'Lote',14:'Val',15:'Qtd.',16:'Lote',17:'Val',18:'Qtd.',19:'Lote',20:'Val',21:'Qtd.',22:'Lote',23:'Val',24:'Qtd.',25:'G',26:'PPP',30:'rendimento',39:'P'}, TOTAL);
   var linhas = [h1, h2, h3];
 
   lista.forEach(function(p) {
@@ -6007,13 +6007,20 @@ function gerarLinhasExportCabra(dataIni, dataFim) {
     row[18] = p.salKg != null ? p.salKg : '';
     row[21] = _ingredienteQueijoExport('Cloreto de Cálcio', 'cabra', p.leiteTotal);
     row[24] = _ingredienteQueijoExport('Fermento', 'cabra', p.leiteTotal);
-    var distG = p.refDistribuicao && p.refDistribuicao.G;
-    var distPPP = p.refDistribuicao && p.refDistribuicao.PPP;
-    row[25] = distG ? distG.qtd : (p.qtd || '');
-    row[26] = distPPP ? distPPP.qtd : '';
+    var dist = p.refDistribuicao || {};
+    var distG = dist.G, distPPP = dist.PPP, distP = dist.P;
+    var temDist = Object.keys(dist).length > 0;
+    var refU = String(p.referencia || '').toUpperCase();
+    // 08-11-2026: G → Z (25), PPP → AA (26), P 500g → AN (39). Sem distribuição vai tudo para a ref da produção.
+    row[25] = distG ? distG.qtd : (!temDist && (refU === 'G' || !refU) ? (p.qtd || '') : '');
+    row[26] = distPPP ? distPPP.qtd : (!temDist && refU === 'PPP' ? (p.qtd || '') : '');
+    row[39] = distP ? distP.qtd : (!temDist && refU === 'P' ? (p.qtd || '') : '');
     row[27] = p.taraCaixas || '';
     row[28] = p.pesoBruto || '';
-    var pesoLiqCabra = distG ? distG.peso : (p.peso || '');
+    // peso líquido como no Excel: peso do G + 0,23 kg por PPP + 0,55 kg por P
+    var pesoG = distG ? (parseFloat(distG.peso) || 0) : (!temDist && (refU === 'G' || !refU) ? (parseFloat(p.peso) || 0) : 0);
+    var pesoLiqCabra = pesoG + 0.23 * (parseFloat(row[26]) || 0) + 0.55 * (parseFloat(row[39]) || 0);
+    pesoLiqCabra = pesoLiqCabra ? Math.round(pesoLiqCabra * 100) / 100 : '';
     row[29] = pesoLiqCabra;
     row[30] = _rendimentoExport(p.leiteTotal, pesoLiqCabra);
     linhas.push(row);
@@ -6614,11 +6621,13 @@ function _csvFaltas(linhas) {
     if (o.FICHEIRO === 'REQUEIJAO' && /^B/i.test(o.LOTE)) return;
     var faltas = [];
     regras.forEach(function (r) {
-      if (o.FICHEIRO === 'CABRA' && r[0] === 'TARA' && o.UNID_G === '' && o.UNID_PPP === '') return;
+      // 08-11-2026: na Cabra a tara e o peso bruto são só do G — sem G não se pedem (PPP e P contam à unidade)
+      if (o.FICHEIRO === 'CABRA' && (r[0] === 'TARA' || r[0] === 'PESO_BRUTO') && o.UNID_G === '') return;
       if (!String(o[r[0]] || '').trim()) faltas.push(r[1]);
     });
-    if (o.FICHEIRO === 'CABRA' && !String(o.UNID_G || '').trim() && !String(o.UNID_PPP || '').trim()) {
-      faltas.push('Unidades (G ou PPP)');
+    // 08-11-2026: na Cabra o P (500g) tem coluna própria no Excel (AN)
+    if (o.FICHEIRO === 'CABRA' && !String(o.UNID_G || '').trim() && !String(o.UNID_PPP || '').trim() && !String(o.UNID_P || '').trim()) {
+      faltas.push('Unidades (G, PPP ou P)');
     }
     if (faltas.length) res.push({ ficheiro: o.FICHEIRO, lote: o.LOTE, data: o.DATA, faltas: faltas });
   });
@@ -8086,8 +8095,8 @@ var _pullEmCurso = false;
 //  Agora pergunta-se primeiro só as datas (poucos bytes). Se nada mudou
 //  no servidor desde a última vez, não se pede mais nada.
 // ═══════════════════════════════════════════════════════════════════════
-var APP_VERSAO = '2026-09-15 \u00b7 76';
-var APP_BUILD  = '2026-09-20T22:31:48Z';
+var APP_VERSAO = '2026-11-08 \u00b7 77';
+var APP_BUILD  = '2026-11-08T14:00:00Z';
 
 // ════════════════════════════════════════════════════════════════════════
 //  "NO TABLET AINDA APARECE A VERSAO 36"
