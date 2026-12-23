@@ -8327,7 +8327,7 @@ var _pullEmCurso = false;
 //  Agora pergunta-se primeiro só as datas (poucos bytes). Se nada mudou
 //  no servidor desde a última vez, não se pede mais nada.
 // ═══════════════════════════════════════════════════════════════════════
-var APP_VERSAO = '2026-12-23 \u00b7 86';
+var APP_VERSAO = '2026-12-23 \u00b7 87';
 var APP_BUILD  = '2026-11-08T14:00:00Z';
 
 // ════════════════════════════════════════════════════════════════════════
@@ -31674,6 +31674,43 @@ function expConfirmarValidade(idx) {
   }
 }
 
+// Expedição criada a partir de uma saída sem encomenda: devolve essa saída do histórico
+function _saidaDaExpedicao(exp) {
+  if (!exp || exp.encId || exp.nr !== 'AVULSO') return null;
+  var l = (exp.linhas || [])[0] || {}, h = getHistorico();
+  var x = exp.histId != null ? h.find(function (r) { return String(r.id) === String(exp.histId); }) : null;
+  // expedições antigas, sem a ligação guardada: a saída desse lote registada pouco antes
+  if (!x) {
+    var t = new Date(exp.dataCriacao || 0).getTime();
+    x = h.find(function (r) {
+      var d = t - new Date(r.data || 0).getTime();
+      return r.operacao === 'saida' && !r.encomendaId && r.lote === l.lote && Number(r.qtdSaida) === Number(l.qtd) && d >= 0 && d < 3600000;
+    });
+  }
+  return x || { id: null, qtdSaida: Number(l.qtd) || 0, lote: l.lote };
+}
+function _acertarSaidaJaFeita(exp, saida, e) {
+  var avisos = [], total = 0, kg = 0;
+  exp.linhas.forEach(function (l) { total += Number(l.qtd) || 0; kg += Number(l.kg) || 0; });
+  var dif = total - (Number(saida.qtdSaida) || 0), l0 = exp.linhas[0] || {};
+  if (dif && l0.lote && l0.camara) {
+    var arr = e[l0.camara] || (e[l0.camara] = []);
+    var lo = arr.find(function (x) { return (x.lote || '').toLowerCase() === l0.lote.toLowerCase(); });
+    if (lo) { lo.qtd -= dif; if (lo.qtd <= 0) arr.splice(arr.indexOf(lo), 1); }
+    else if (dif < 0) arr.push({ id: 'dev_' + Date.now(), lote: l0.lote, qtd: -dif, validade: l0.validade || '', data: new Date().toISOString(), dataFormatada: dataHoje() });
+    else avisos.push(l0.lote + ': faltam ' + dif + ' un na câmara');
+  }
+  if (saida.id != null) {
+    var h = getHistorico(), x = h.find(function (r) { return String(r.id) === String(saida.id); });
+    if (x) {
+      x.qtdSaida = total; if (kg > 0) x.kg = kg; if (l0.validade) x.validade = l0.validade;
+      if (exp.cliente && !x.clienteManual) x.clienteManual = exp.cliente;
+      x._m = Date.now();
+      localStorage.setItem('lc_historico_v1', JSON.stringify(_cortarHistorico(h))); marcarModificado('lc_historico_v1');
+    }
+  }
+  return avisos;
+}
 function finalizarExpedicao() {
   var exps = getExpedicoes();
   var exp  = exps.find(function(e){ return e.id===_expDetId; });
@@ -31792,8 +31829,12 @@ function finalizarExpedicao() {
   });
 
   // Abater câmaras
+  // Saída sem encomenda: já saiu da câmara e já está no histórico quando foi registada.
+  // Aqui só se acerta a diferença (se a quantidade mudou), para não descontar duas vezes.
+  var jaSaiu = _saidaDaExpedicao(exp);
   var e = getEstado(); var avisos = [];
-  exp.linhas.forEach(function(l){
+  if (jaSaiu) avisos = _acertarSaidaJaFeita(exp, jaSaiu, e);
+  else exp.linhas.forEach(function(l){
     if (!l.lote || !l.camara) return;
     var arr = e[l.camara]||[];
     var lo  = arr.find(function(x){ return (x.lote||'').toLowerCase()===l.lote.toLowerCase(); });
@@ -31803,8 +31844,8 @@ function finalizarExpedicao() {
   });
   salvarEstado(e); atualizarResumoCamaras();
 
-  // Histórico
-  exp.linhas.forEach(function(l){
+  // Histórico (a saída sem encomenda já lá está)
+  if (!jaSaiu) exp.linhas.forEach(function(l){
     if (!l.lote) return;
     addHistorico({id:Date.now()+Math.random(), lote:l.lote, qtdSaida:l.qtd,
       kg:l.kg||null, validade:l.validade||null,
