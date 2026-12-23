@@ -2024,7 +2024,7 @@ body.sem-ajuda .ajuda{display:none!important}
       </div>
       <div id="rqs-stock-lista" style="margin-bottom:12px"></div>
 
-      <button onclick="fecharDiaRequeijao()" style="width:100%;padding:12px 16px;background:linear-gradient(135deg,#7c3aed,#5b21b6);color:white;border:none;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;margin-bottom:6px">
+      <button id="rqs-btn-fechar-dia" onclick="fecharDiaRequeijao()" style="width:100%;padding:12px 16px;background:linear-gradient(135deg,#7c3aed,#5b21b6);color:white;border:none;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;margin-bottom:6px">
         🔒 Fechar Dia — atribuir lote ao remanescente
       </button>
       <div class="status" id="status-rqs-fechar" style="margin-bottom:16px"></div>
@@ -2063,6 +2063,7 @@ body.sem-ajuda .ajuda{display:none!important}
         <div class="form-group"><label>Observa&#231;&#245;es (opcional)</label><textarea id="rqs-obs" rows="2" placeholder="Notas, anomalias..." style="width:100%;padding:10px;border:2px solid var(--cinza);border-radius:10px;font-size:14px;font-family:inherit;box-sizing:border-box"></textarea></div>
         <button class="btn-primary" style="background:#5b21b6;margin-bottom:0" onclick="registarSaidaRequeijao()">✓ Registar Saída</button>
         <div class="status" id="status-rqs" style="margin-top:8px"></div>
+        <div id="rqs-pos" style="display:none;margin-top:8px"></div>
       </div>
 
       <div class="section-title">📋 Saídas Registadas</div>
@@ -2535,7 +2536,7 @@ body.sem-ajuda .ajuda{display:none!important}
         </button>
       </div>
 
-      <button onclick="abrirSaidasSemEnc()" style="width:100%;padding:14px 12px;margin-bottom:10px;background:white;color:#92400e;border:2px solid #fbbf24;border-radius:14px;font-size:14px;font-weight:800;cursor:pointer">🧾 HISTÓRICO DE SAÍDAS SEM ENCOMENDA</button>
+      <button onclick="abrirHistSaidas()" style="width:100%;padding:14px 12px;margin-bottom:10px;background:white;color:#92400e;border:2px solid #fbbf24;border-radius:14px;font-size:14px;font-weight:800;cursor:pointer">🧾 HISTÓRICO DE SAÍDAS</button>
 
       <!-- Linha 2: Expedição (destaque) -->
       <div style="margin-bottom:10px">
@@ -2586,11 +2587,31 @@ body.sem-ajuda .ajuda{display:none!important}
 
     <!-- SAÍDAS: ESCOLHER CÂMARA 4 ou 5 -->
     <!-- ══════════════════════════════ -->
-    <!-- HISTÓRICO DE SAÍDAS SEM ENCOMENDA (com talão no escritório) -->
+    <!-- SAÍDA MANUAL (administrador): lotes que não estão nas câmaras -->
+    <div class="screen" id="screen-saida-manual">
+      <div class="breadcrumb"><span class="bc-link" onclick="irPara('screen-home')">Início</span> <span>›</span> <span class="bc-link" onclick="irPara('screen-saida-camara')">Saídas</span> <span>›</span> <strong>Saída manual</strong></div>
+      <div class="step-badge saida">✍️ Saída manual</div>
+      <div class="form-group"><label for="sm-cliente">Cliente</label><input type="text" id="sm-cliente" list="sm-clientes" autocomplete="off" placeholder="Nome do cliente" style="width:100%;padding:12px;font-size:16px;border:2px solid #e5e7eb;border-radius:12px;box-sizing:border-box;background:white"><datalist id="sm-clientes"></datalist></div>
+      <div class="form-group"><label for="sm-data">Data da saída</label><input type="date" id="sm-data" style="width:100%;padding:12px;font-size:16px;border:2px solid #e5e7eb;border-radius:12px;box-sizing:border-box;background:white"></div>
+      <div class="form-group"><label for="sm-artigo">Artigo</label><input type="text" id="sm-artigo" list="sm-artigos" autocomplete="off" placeholder="Nome do artigo" style="width:100%;padding:12px;font-size:16px;border:2px solid #e5e7eb;border-radius:12px;box-sizing:border-box;background:white"><datalist id="sm-artigos"></datalist></div>
+      <div class="form-group"><label for="sm-lote">Lote</label><input type="text" id="sm-lote" autocomplete="off" oninput="_smLote()" placeholder="Nº do lote" style="width:100%;padding:12px;font-size:16px;border:2px solid #e5e7eb;border-radius:12px;box-sizing:border-box;background:white"><div id="sm-lote-info" style="font-size:12px;font-weight:700;margin-top:5px"></div></div>
+      <div class="form-row"><div class="form-group"><label for="sm-qtd">Quantidade (un)</label><input type="number" id="sm-qtd" class="big" placeholder="0" min="1" step="1"></div>
+        <div class="form-group"><label for="sm-kg">Peso (kg)</label><input type="text" inputmode="decimal" id="sm-kg" class="big" placeholder="0,0"></div></div>
+      <div style="font-size:11px;color:#6b7280;margin:-6px 0 12px">O peso só é preciso nos artigos vendidos ao peso.</div>
+      <div class="form-group"><label for="sm-validade">Validade</label><input type="date" id="sm-validade" style="width:100%;padding:12px;font-size:16px;border:2px solid #e5e7eb;border-radius:12px;box-sizing:border-box;background:white"></div>
+      <div class="form-group"><label for="sm-obs">Observações (opcional)</label><input type="text" id="sm-obs" autocomplete="off" placeholder="Porque é manual, notas..." style="width:100%;padding:12px;font-size:16px;border:2px solid #e5e7eb;border-radius:12px;box-sizing:border-box;background:white"></div>
+      <button class="btn-primary laranja" onclick="registarSaidaManual()">✓ Registar saída</button>
+      <div class="status" id="status-sm" style="margin-top:8px"></div>
+      <div id="sm-feitas" style="display:none;background:#f0fdf4;border:2px solid #86efac;border-radius:12px;padding:12px;margin:8px 0"></div>
+      <button class="btn-back" onclick="voltarPagina()">← Voltar</button>
+    </div>
+
+    <!-- HISTÓRICO DE SAÍDAS, com e sem encomenda (com talão no escritório) -->
     <div class="screen" id="screen-saidas-hist">
-      <div class="breadcrumb"><span class="bc-link" onclick="irPara('screen-home')">Início</span> <span>›</span> <span class="bc-link" onclick="irPara('screen-enc-hub')">Encomendas</span> <span>›</span> <strong>Saídas sem encomenda</strong></div>
-      <div class="step-badge saida">🧾 Histórico de saídas sem encomenda</div>
-      <input type="text" id="saidas-hist-q" oninput="renderSaidasSemEnc()" placeholder="Procurar cliente, lote ou data" autocomplete="off" style="width:100%;padding:12px;font-size:15px;border:2px solid #e5e7eb;border-radius:12px;box-sizing:border-box">
+      <div class="breadcrumb"><span class="bc-link" onclick="irPara('screen-home')">Início</span> <span>›</span> <span class="bc-link" onclick="irPara('screen-enc-hub')">Encomendas</span> <span>›</span> <strong>Histórico de saídas</strong></div>
+      <div class="step-badge saida">🧾 Histórico de saídas</div>
+      <input type="text" id="saidas-hist-q" oninput="renderHistSaidas()" placeholder="Procurar cliente, encomenda, artigo, lote ou data" autocomplete="off" style="width:100%;padding:12px;font-size:15px;border:2px solid #e5e7eb;border-radius:12px;box-sizing:border-box">
+      <div id="saidas-hist-filtros" style="display:flex;gap:6px;margin-top:10px"></div>
       <div class="status" id="status-saidas-hist"></div>
       <div id="saidas-hist-lista"></div>
       <button id="saidas-hist-talao" onclick="abrirTalaoSaidas(Object.keys(_saidasEscolhidas))" style="display:none;position:sticky;bottom:10px;width:100%;padding:15px;margin:8px 0;background:#15803d;color:white;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)"></button>
@@ -2600,12 +2621,17 @@ body.sem-ajuda .ajuda{display:none!important}
     <div class="screen" id="screen-saida-camara">
       <div class="breadcrumb"><span class="bc-link" onclick="irPara('screen-home')">Início</span> <span>›</span> <strong>Saídas</strong></div>
       <div class="step-badge saida">📤 Saída de lote</div>
-      <button onclick="abrirSaidasSemEnc()" style="width:100%;padding:13px;margin-bottom:14px;background:white;color:#92400e;border:2px solid #fbbf24;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer">🧾 Ver histórico de saídas sem encomenda</button>
+      <button onclick="abrirHistSaidas()" style="width:100%;padding:13px;margin-bottom:14px;background:white;color:#92400e;border:2px solid #fbbf24;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer">🧾 Ver histórico de saídas</button>
       <div class="section-title">Selecionar Câmara de Saída</div>
       <div class="camara-btns" style="grid-template-columns:1fr 1fr">
         <button class="camara-btn" style="border-color:#d97706;background:#fffbeb" onclick="escolherSaidaCamara(4)"><span class="cb-num" style="color:#92400e">4</span></button>
         <button class="camara-btn" style="border-color:#7f1d1d;background:#fff1f2" onclick="escolherSaidaCamara(5)"><span class="cb-num" style="color:#7f1d1d">5</span></button>
       </div>
+      <div class="section-title" style="margin-top:16px">Requeijão (não passa por câmara)</div>
+      <button onclick="abrirVendaRequeijao()" style="width:100%;padding:16px;margin-bottom:14px;background:#f5f3ff;color:#5b21b6;border:2px solid #c4b5fd;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer">🥛 Vender requeijão<span id="saida-rq-stock" style="display:block;font-size:12px;font-weight:700;margin-top:3px;color:#6b7280"></span></button>
+      <button id="btn-novo-lote" onclick="abrirNovoLote({})" style="display:none;width:100%;padding:16px;margin-bottom:10px;background:#ecfdf5;color:#065f46;border:2px solid #a7f3d0;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer">➕ Pôr lote disponível<span style="display:block;font-size:12px;font-weight:700;margin-top:3px;color:#6b7280">Fica em stock para todos · só administrador</span></button>
+      <button id="btn-saida-manual" onclick="abrirSaidaManual()" style="display:none;width:100%;padding:16px;margin-bottom:14px;background:#eff6ff;color:#1e3a5f;border:2px solid #bfdbfe;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer">✍️ Saída manual<span style="display:block;font-size:12px;font-weight:700;margin-top:3px;color:#6b7280">Lote que não está nas câmaras · só administrador</span></button>
+      <div class="status" id="status-novo-lote" style="margin-bottom:12px"></div>
       <div style="display:flex;gap:8px;margin-top:4px"><button class="btn-back" onclick="voltarPagina()" style="flex:1">← Voltar</button><button class="btn-back" onclick="irPara('screen-home')" style="width:48px;flex-shrink:0;font-size:18px;padding:10px">🏠</button></div>
     </div>
 
@@ -2940,6 +2966,7 @@ body.sem-ajuda .ajuda{display:none!important}
       </div>
 
       <!-- ── EXPORTAÇÃO AUTOMÁTICA (pasta / periodicidade / email) ── -->
+      <div id="dados-completos-box" style="background:white;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,0.06)"></div>
       <div id="export-auto-box" style="background:white;border:2px solid #7c3aed;border-radius:14px;padding:14px 16px;margin-bottom:16px"></div>
 
       <!-- ── RELATÓRIO HISTÓRICO DE LOTE ── -->
@@ -3578,10 +3605,9 @@ function _tipoDoLote(lote, tipoAtual) {
   // Infer from lote code: 261=ovelha, 262=requeijão, 263=cabra, 265=DOP
   if (!lote) return tipoAtual||'';
   var l = String(lote);
-  if (l.startsWith('261')) return 'ovelha';
-  if (l.startsWith('262')) return 'requeijao';
-  if (l.startsWith('263')) return 'cabra';
-  if (l.startsWith('265')) return 'dop';
+  // Ano (2 algarismos) + família: serve para 26xxxx, 27xxxx e os anos seguintes
+  var fam = /^[A-Z]?[2-9]\d([1235])\d{3}$/i.exec(l.trim());
+  if (fam) return { 1: 'ovelha', 2: 'requeijao', 3: 'cabra', 5: 'dop' }[fam[1]];
   return tipoAtual||'';
 }
 
@@ -3624,10 +3650,21 @@ function getHistorico() {
   const s = localStorage.getItem('lc_historico_v1');
   return s ? JSON.parse(s) : [];
 }
+// O diário guarda os últimos 500 movimentos. As saídas sem encomenda só
+// existem aqui, por isso ficam guardadas para lá desse limite (até 1500):
+// sem isto desapareciam do Histórico de Saídas ao fim de algum tempo.
+function _cortarHistorico(h) {
+  var extra = 0;
+  return h.filter(function (x, i) {
+    if (i < 500) return true;
+    return x && x.operacao === 'saida' && !x.encomendaId
+      && Object.prototype.hasOwnProperty.call(x, 'clienteManual') && ++extra <= 1500;
+  });
+}
 function addHistorico(reg) {
   const h = getHistorico();
   h.unshift(reg);
-  localStorage.setItem('lc_historico_v1', JSON.stringify(h.slice(0, 500))); marcarModificado('lc_historico_v1');
+  localStorage.setItem('lc_historico_v1', JSON.stringify(_cortarHistorico(h))); marcarModificado('lc_historico_v1');
 }
 
 // --- DATA/HORA --
@@ -3707,7 +3744,10 @@ function irPara(id) {
     const permissao = typeof SCREEN_PERMISSOES !== 'undefined' ? SCREEN_PERMISSOES[id] : null;
     // O administrador entra sempre. Sem isto, cada permissão nova que se
     // acrescenta ao painel fechava a porta a quem já tinha 'admin' na lista.
-    if (permissao && !temPermissao(permissao) && !temPermissao('admin')) {
+    // Quem dá saídas de câmara também pode vender requeijão, sem precisar da
+    // permissão da produção de requeijão.
+    const vendeRQ = id === 'screen-rq-saidas' && temPermissao('saidas-camara');
+    if (permissao && !vendeRQ && !temPermissao(permissao) && !temPermissao('admin')) {
       alert('Não tens permissão para aceder a esta área.');
       return;
     }
@@ -3757,7 +3797,7 @@ function irPara(id) {
       else if (id === 'screen-prod-requeijao') renderizarRQEmCurso();
       else if (id === 'screen-prq-em-curso') {} // already rendered by abrirLoteRQ
       else if (id === 'screen-pq-historico') renderizarHistoricoQueijo();
-      else if (id === 'screen-export') { inicializarFiltrosExport(); try { renderExportAuto(); aplicarPermissoesExport(); _mestrePeriodoInicial(); mestreFormato(_mestreFmt); } catch(e){} }
+      else if (id === 'screen-export') { inicializarFiltrosExport(); try { renderDadosCompletos(); renderExportAuto(); aplicarPermissoesExport(); _mestrePeriodoInicial(); mestreFormato(_mestreFmt); } catch(e){} }
       else if (id === 'screen-prq-historico') renderizarHistoricoRequeijao();
       else if (id === 'screen-prq-detalhe') {} // rendered by abrirDetalheRQ
       else if (id === 'screen-pq-leite') inicializarStockLeite();
@@ -3767,6 +3807,10 @@ function irPara(id) {
       else if (id === 'screen-entradas-soro') renderizarEntradasSoro();
       else if (id === 'screen-subprodutos-rq') renderizarSubprodutosRQ();
       else if (id === 'screen-rq-saidas') inicializarSaidasRequeijao();
+      else if (id === 'screen-saida-camara') {
+        _stockNoBotaoRequeijao();
+        ['btn-novo-lote', 'btn-saida-manual'].forEach(function (b) { document.getElementById(b).style.display = temPermissao('admin') ? 'block' : 'none'; });
+      }
       else if (id === 'screen-ficha-lote') inicializarFichaLote();
       else if (id === 'screen-stocks') inicializarStocks();
       else if (id === 'screen-embalagem') inicializarEmbalagem();
@@ -3799,7 +3843,7 @@ function voltarPagina() {
     try {
       if (prev === 'screen-expedicao') _renderExpedicao();
       else if (prev === 'screen-saida-lotes') renderizarLotesSaida();
-      else if (prev === 'screen-saidas-hist') renderSaidasSemEnc();
+      else if (prev === 'screen-saidas-hist') renderHistSaidas();
     } catch (e) {}
   }, 0);
 }
@@ -4731,6 +4775,7 @@ function _enviarSaidaAvulsaParaExpedicao() {
     id: 'exp_'+Date.now(),
     encId: null,
     nr: 'AVULSO',
+    histId: d.id || null,
     cliente: d.cliente || 'Sem cliente',
     artigo: d.lote,
     linhas: [{
@@ -7301,6 +7346,109 @@ function renderAvisoExport() {
 }
 window.renderAvisoExport = renderAvisoExport;
 
+// ════════════════════════════════════════════════════════════════
+//  DADOS COMPLETOS PARA AS ANÁLISES (App_Completa_*.json)
+//  Um ficheiro com tudo o que as análises precisam, com ou sem agentes.
+//  Leva sempre TUDO desde o início: se falhar um dia (PC desligado), o
+//  ficheiro seguinte já traz o que faltou. Nunca leva utilizadores nem PIN.
+//  A periodicidade é deste aparelho, não se sincroniza.
+// ════════════════════════════════════════════════════════════════
+var K_DADOS_AUTO = 'lc_dados_auto_v1';
+var _dadosEmCurso = false;
+function _dadosAuto() {
+  var d = { horas: 0, ultima: '' };
+  try { var g = JSON.parse(localStorage.getItem(K_DADOS_AUTO) || '{}'); if (g && typeof g === 'object') { d.horas = Number(g.horas) || 0; d.ultima = g.ultima || ''; } } catch (e) {}
+  return d;
+}
+function _podeDados() { return !!(typeof _utilizadorAtual !== 'undefined' && _utilizadorAtual) && _expPode('export-auto'); }
+
+async function _juntarDadosCompletos() {
+  var rem = null, origem = 'servidor';
+  try {
+    var resp = await _fetchSync(SCRIPT_URL + '?acao=pull&ts=' + Date.now(), 90);
+    var j = await resp.json();
+    if (j && j.ok && j.remoto && j.remoto.lc_historico_v1) rem = j.remoto;
+  } catch (e) {}
+  if (!rem) {        // sem internet: o que este aparelho tem
+    origem = 'aparelho'; rem = {};
+    SYNC_KEYS.forEach(function (k) { var v = localStorage.getItem(k); if (v !== null) { try { rem[k] = JSON.parse(v); } catch (e) { rem[k] = v; } } });
+    ['lc_historico_v1', 'lc_prod_queijo_v1'].forEach(function (k) { if (!Array.isArray(rem[k])) rem[k] = []; });
+    if (!rem.lc_camaras_v2) rem.lc_camaras_v2 = {};
+  }
+  var limpo = {};
+  Object.keys(rem).forEach(function (k) { if (!/utilizador|gemini|key|sessao|senha|pin/i.test(k)) limpo[k] = rem[k]; });
+  return { ok: true, exportadoEm: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), origem: origem, remoto: limpo };
+}
+
+async function exportarDadosCompletos(auto) {
+  if (_dadosEmCurso) return;
+  if (!_podeDados()) { if (!auto) alert('Não tem permissão para exportar.'); return; }
+  _dadosEmCurso = true;
+  if (!auto) mostrarStatus('status-export', '⏳ A juntar os dados...', 'info');
+  try {
+    var d = await _juntarDadosCompletos();
+    if (auto && d.origem !== 'servidor') return;      // automático sem internet: espera pela próxima vez
+    var a = new Date(), p = function (n) { return ('0' + n).slice(-2); };
+    var nome = 'App_Completa_' + a.getFullYear() + '-' + p(a.getMonth() + 1) + '-' + p(a.getDate()) + '_' + p(a.getHours()) + p(a.getMinutes()) + '.json';
+    var blob = new Blob([JSON.stringify(d)], { type: 'application/json' }), naPasta = false;
+    var h = _pastaHandle || await _idbPasta('ler');
+    if (h) {
+      try {
+        var perm = await h.queryPermission({ mode: 'readwrite' });
+        if (perm !== 'granted' && !auto) perm = await h.requestPermission({ mode: 'readwrite' });
+        if (perm === 'granted') {
+          var fh = await h.getFileHandle(nome, { create: true }), w = await fh.createWritable();
+          await w.write(blob); await w.close(); _pastaHandle = h; naPasta = true;
+        }
+      } catch (e) {}
+    }
+    if (!naPasta) {
+      var l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = nome;
+      document.body.appendChild(l); l.click(); l.remove();
+      setTimeout(function () { URL.revokeObjectURL(l.href); }, 60000);
+    }
+    var c = _dadosAuto(); c.ultima = new Date().toISOString(); localStorage.setItem(K_DADOS_AUTO, JSON.stringify(c));
+    renderDadosCompletos();
+    if (!auto) mostrarStatus('status-export', (d.origem === 'servidor' ? '✅ ' : '⚠️ Sem internet: só com os dados deste aparelho. ') + nome + (naPasta ? ' guardado na pasta escolhida.' : ' em Transferências.'), d.origem === 'servidor' ? 'success' : 'info');
+  } catch (e) {
+    if (!auto) mostrarStatus('status-export', '⚠️ Não consegui exportar: ' + ((e && e.message) || e), 'error');
+  } finally { _dadosEmCurso = false; }
+}
+window.exportarDadosCompletos = exportarDadosCompletos;
+
+function _dadosPeriodo(v) {
+  var c = _dadosAuto(); c.horas = Number(v) || 0; localStorage.setItem(K_DADOS_AUTO, JSON.stringify(c));
+  renderDadosCompletos(); _verDadosAuto();
+}
+window._dadosPeriodo = _dadosPeriodo;
+function _verDadosAuto() {
+  var c = _dadosAuto();
+  if (!c.horas || !_podeDados()) return;
+  if (typeof SEM_SYNC !== 'undefined' && SEM_SYNC) return;
+  var u = c.ultima ? new Date(c.ultima).getTime() : 0;
+  if (Date.now() - u >= c.horas * 3600000) exportarDadosCompletos(true);
+}
+setInterval(_verDadosAuto, 60000);
+
+function renderDadosCompletos() {
+  var el = document.getElementById('dados-completos-box');
+  if (!el) return;
+  if (!_podeDados()) { el.style.display = 'none'; el.innerHTML = ''; return; }
+  el.style.display = '';
+  var c = _dadosAuto(), nomePasta = getExpAuto().pastaNome;
+  el.innerHTML = '<div style="font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#0f766e;margin-bottom:4px">📊 Dados completos para as análises</div>'
+    + '<div style="font-size:12px;color:var(--texto-suave);margin-bottom:12px;line-height:1.5">Um ficheiro com tudo. Ponha-o na pasta <b>SEM AGENTES ▸ POR AQUI</b> do computador, ou deixe-o em Transferências.</div>'
+    + '<button id="btn-dados-completos" onclick="exportarDadosCompletos()" style="width:100%;padding:13px;background:#0f766e;color:white;border:none;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;margin-bottom:12px">⬇️ Exportar agora</button>'
+    + '<label style="font-size:11px;font-weight:700;text-transform:uppercase;color:#0f766e;display:block;margin-bottom:4px">Descarregar sozinho (neste aparelho)</label>'
+    + '<select id="dados-periodo" onchange="_dadosPeriodo(this.value)" style="width:100%;padding:10px;border:1.5px solid #99f6e4;border-radius:8px;font-size:13px;box-sizing:border-box;font-family:inherit;margin-bottom:8px">'
+    + [[0, 'Não, só quando eu carregar'], [1, 'De hora a hora'], [4, 'De 4 em 4 horas'], [24, 'Uma vez por dia'], [168, 'Uma vez por semana']].map(function (o) {
+        return '<option value="' + o[0] + '"' + (c.horas === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>'
+    + '<div style="font-size:11px;color:#6b7280;line-height:1.5">' + (c.horas ? 'Funciona com a app aberta. ' : '')
+    + (_podeEscolherPasta() ? 'Pasta: <b>' + (nomePasta ? String(nomePasta).replace(/</g, '&lt;') : 'Transferências') + '</b> <a href="#" onclick="escolherPastaExport().then(renderDadosCompletos);return false" style="color:#0f766e;font-weight:700">Escolher</a>. ' : '')
+    + (c.ultima ? 'Última: ' + new Date(c.ultima).toLocaleString('pt-PT').slice(0, 17) : 'Ainda não exportado neste aparelho') + '</div>';
+}
+window.renderDadosCompletos = renderDadosCompletos;
+
 // ── Permissões: quem vê e mexe em cada exportação ──────────────
 function _expPode(area) {
   try {
@@ -8179,7 +8327,7 @@ var _pullEmCurso = false;
 //  Agora pergunta-se primeiro só as datas (poucos bytes). Se nada mudou
 //  no servidor desde a última vez, não se pede mais nada.
 // ═══════════════════════════════════════════════════════════════════════
-var APP_VERSAO = '2026-12-23 \u00b7 79';
+var APP_VERSAO = '2026-12-23 \u00b7 86';
 var APP_BUILD  = '2026-11-08T14:00:00Z';
 
 // ════════════════════════════════════════════════════════════════════════
@@ -16579,7 +16727,222 @@ function _validadeEstabelecidaLoteRQ(lote, tipo) {
   return null;
 }
 
+// ── Saída manual (administrador) ────────────────────────────────
+// Para lotes que não estão nas câmaras da app. Fica no mesmo registo das
+// outras saídas sem encomenda: aparece no histórico e pode ter talão.
+var _smFeitas = [];
+function abrirSaidaManual() {
+  if (!temPermissao('admin')) return;
+  _smFeitas = [];
+  ['cliente', 'artigo', 'lote', 'qtd', 'kg', 'validade', 'obs'].forEach(function (c) { document.getElementById('sm-' + c).value = ''; });
+  var h = new Date();
+  document.getElementById('sm-data').value = h.getFullYear() + '-' + ('0' + (h.getMonth() + 1)).slice(-2) + '-' + ('0' + h.getDate()).slice(-2);
+  var op = function (l) { return l.map(function (x) { return '<option value="' + _esc(x.nome) + '">'; }).join(''); };
+  document.getElementById('sm-clientes').innerHTML = op(getClientes());
+  document.getElementById('sm-artigos').innerHTML = op(getArtigos());
+  document.getElementById('sm-feitas').style.display = 'none';
+  document.getElementById('status-sm').className = 'status';
+  _smLote();
+  irPara('screen-saida-manual');
+}
+// ── Pôr um lote disponível para todos (administrador) ───────────
+var _novoLoteCtx = null;
+function abrirNovoLote(op) {
+  if (!temPermissao('admin')) return;
+  op = op || {};
+  _novoLoteCtx = op;
+  var t = op.artigo && _artigoEhRequeijao(op.artigo) ? 'requeijao' : (_tipoDoLote(op.lote || '') || '');
+  if (op.artigo && !_artigoEhRequeijao(op.artigo)) {
+    var a = _norm(op.artigo);
+    if (a.indexOf('dop') >= 0) t = 'dop'; else if (a.indexOf('cabra') >= 0) t = 'cabra'; else if (a.indexOf('ovelha') >= 0) t = 'ovelha';
+  }
+  var cx = 'width:100%;padding:11px;font-size:16px;border:2px solid #e5e7eb;border-radius:10px;box-sizing:border-box;background:white';
+  var lb = function (id, txt) { return '<label for="' + id + '" style="font-size:11px;font-weight:800;color:#6b7280;display:block;margin:10px 0 4px">' + txt + '</label>'; };
+  var opc = function (l, v) { return l.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === v ? ' selected' : '') + '>' + x[1] + '</option>'; }).join(''); };
+  var old = document.getElementById('modal-novo-lote'); if (old) old.remove();
+  var p = document.createElement('div');
+  p.id = 'modal-novo-lote';
+  p.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10040;display:flex;align-items:center;justify-content:center;padding:16px';
+  p.innerHTML = '<div style="background:white;border-radius:20px;padding:20px;width:100%;max-width:420px;max-height:90vh;overflow-y:auto;box-sizing:border-box">'
+    + '<div style="font-size:17px;font-weight:900;color:#1e3a5f">➕ Pôr lote disponível</div>'
+    + '<div style="font-size:12px;color:#6b7280;margin-top:3px">' + (op.minimo ? 'O lote ' + _esc(op.lote) + ' não está em stock. Indique quantas unidades há ao todo: saem ' + op.minimo + ' agora e o resto fica para todos.' : 'O lote fica em stock e aparece a todos os utilizadores.') + '</div>'
+    + lb('nl-lote', 'LOTE') + '<input id="nl-lote" autocomplete="off" value="' + _esc(op.lote || '') + '"' + (op.lote ? ' readonly' : '') + ' style="' + cx + '">'
+    + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div>' + lb('nl-tipo', 'TIPO') + '<select id="nl-tipo" onchange="_nlTipo()" style="' + cx + '">'
+    + opc([['', 'Escolher'], ['ovelha', 'Ovelha'], ['cabra', 'Cabra'], ['dop', 'DOP'], ['requeijao', 'Requeijão']], t) + '</select></div>'
+    + '<div id="nl-ref-cx">' + lb('nl-ref', 'REFERÊNCIA') + '<select id="nl-ref" style="' + cx + '">' + opc([['', '—'], ['G', 'G'], ['P', 'P'], ['PP', 'PP'], ['PPP', 'PPP']], '') + '</select></div></div>'
+    + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div>' + lb('nl-qtd', 'UNIDADES AO TODO') + '<input id="nl-qtd" type="number" min="1" step="1" style="' + cx + '"></div>'
+    + '<div id="nl-kg-cx">' + lb('nl-kg', 'PESO TOTAL (OPCIONAL)') + '<input id="nl-kg" inputmode="decimal" placeholder="kg" style="' + cx + '"></div></div>'
+    + '<div id="nl-cam-cx">' + lb('nl-cam', 'CÂMARA') + '<select id="nl-cam" style="' + cx + '">' + opc([['4', 'Câmara 4'], ['5', 'Câmara 5']], '4') + '</select></div>'
+    + '<div id="nl-dop-cx">' + lb('nl-dop', 'DATA DE ENTRADA NA CÂMARA 1 (CURA DE 31 DIAS)') + '<input id="nl-dop" type="date" style="' + cx + '"></div>'
+    + '<div id="nl-val-cx">' + lb('nl-val', 'VALIDADE') + '<input id="nl-val" type="date" value="' + _esc(op.validade || '') + '" style="' + cx + '"></div>'
+    + '<div class="status" id="status-nl" style="margin-top:10px"></div>'
+    + '<button onclick="guardarNovoLote()" style="width:100%;padding:15px;margin-top:12px;background:#15803d;color:white;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer">✓ Pôr disponível</button>'
+    + '<button onclick="document.getElementById(\'modal-novo-lote\').remove()" style="width:100%;padding:12px;margin-top:8px;background:#f3f4f6;color:#374151;border:none;border-radius:12px;font-size:14px;cursor:pointer">Cancelar</button></div>';
+  document.body.appendChild(p);
+  _nlTipo();
+}
+function _nlTipo() {
+  var t = document.getElementById('nl-tipo').value, rq = t === 'requeijao';
+  ['nl-cam-cx', 'nl-kg-cx', 'nl-val-cx'].forEach(function (i) { document.getElementById(i).style.display = rq ? 'none' : ''; });
+  document.getElementById('nl-ref-cx').style.display = (rq || t === 'dop') ? 'none' : '';
+  document.getElementById('nl-dop-cx').style.display = t === 'dop' ? '' : 'none';
+}
+function guardarNovoLote() {
+  if (!temPermissao('admin')) return;
+  var v = function (i) { return document.getElementById('nl-' + i).value.trim(); }, op = _novoLoteCtx || {};
+  var erro = function (t) { mostrarStatus('status-nl', '⚠️ ' + t, 'error'); };
+  var lote = v('lote'), tipo = v('tipo'), qtd = Number(v('qtd')), kg = v('kg') ? _talNum(v('kg').replace(/kg/i, '')) : null, onde = _smOnde(lote);
+  if (!lote) return erro('Indique o lote.');
+  if (!tipo) return erro('Escolha o tipo.');
+  if (onde) return erro('Este lote já está em stock, com ' + onde.qtd + ' un ' + (onde.requeijao ? 'de requeijão.' : 'na câmara ' + onde.camara + '.'));
+  if (!(qtd > 0) || qtd % 1) return erro('Indique as unidades, sem casas decimais.');
+  if (op.minimo && qtd < op.minimo) return erro('Tem de haver pelo menos ' + op.minimo + ' un, que são as desta saída.');
+  if (kg !== null && !(kg > 0)) return erro('O peso está mal escrito. Use por exemplo 45,5.');
+  if (tipo !== 'requeijao' && !v('val')) return erro('Indique a validade.');
+  if (tipo === 'dop' && !v('dop')) return erro('Indique quando entrou na câmara 1. Sem isso, o lote ficava bloqueado para os outros.');
+  var agora = new Date();
+  if (tipo === 'requeijao') {
+    // O stock é inicial menos vendido: soma-se o que já se vendeu deste lote
+    var vendido = 0;
+    getSaidasRequeijao().forEach(function (s) { (s.alocacoes || []).forEach(function (a) { if (a.lote === lote) vendido += a.quantidade || 0; }); });
+    var bs = getLotesRequeijaoB(), b = bs.find(function (x) { return x.lote === lote; });
+    if (b) b.quantidadeInicial = vendido + qtd;
+    else bs.push({ id: 'rqb_' + Date.now() + '_m', loteOrigemA: '', numero: lote.replace(/^[A-Za-z]/, ''), lote: lote, data: agora.toISOString().slice(0, 10),
+      quantidadeInicial: vendido + qtd, criadoEm: agora.toISOString(), manual: true });
+    salvarLotesRequeijaoB(bs);
+  } else {
+    var cam = Number(v('cam')), e = getEstado();
+    var novo = { id: Date.now(), lote: lote, qtd: qtd, qtdOriginal: qtd, peso: kg || 0, pesoOriginal: kg || 0, tipo: tipo,
+      referencia: tipo === 'dop' ? 'DOP' : v('ref'), validade: _talValidade(v('val')), data: agora.toISOString(), dataFormatada: dataHoje(),
+      camara: cam, operacao: 'entrada', postoDisponivel: true, registadoPor: (_utilizadorAtual && _utilizadorAtual.nome) || '', obs: 'Posto disponível pelo administrador', lavagens: [] };
+    if (tipo === 'dop') novo.dataEntradaC1 = v('dop') + 'T12:00:00.000Z';
+    (e[cam] = e[cam] || []).push(novo);
+    salvarEstado(e);
+    addHistorico(Object.assign({}, novo));
+    enviarParaCloud(novo);
+    atualizarResumoCamaras();
+  }
+  document.getElementById('modal-novo-lote').remove();
+  if (op.depois) { op.depois(lote); return; }
+  _stockNoBotaoRequeijao();
+  mostrarStatus('status-novo-lote', '✅ Lote ' + lote + ' disponível para todos: ' + qtd + ' un' + (tipo === 'requeijao' ? ' de requeijão' : ' na câmara ' + novo.camara), 'success');
+}
+window.abrirNovoLote = abrirNovoLote; window.guardarNovoLote = guardarNovoLote; window._nlTipo = _nlTipo;
+
+// Onde está este lote, se estiver em algum lado
+function _smOnde(lote) {
+  var t = String(lote || '').trim().toLowerCase(), e = getEstado(), r = null;
+  if (!t) return null;
+  [4, 5, 3, 2, 1].forEach(function (c) {
+    (e[c] || []).forEach(function (l) { if (!r && String(l.lote || '').toLowerCase() === t && l.qtd > 0) r = { camara: c, qtd: l.qtd, lote: l }; });
+  });
+  if (r) return r;
+  var q = getLotesRequeijaoStockFIFO().find(function (l) { return l.lote.toLowerCase() === t && l.restante > 0.0001; });
+  return q ? { requeijao: true, qtd: q.restante, lote: q } : null;
+}
+function _smLote() {
+  var v = document.getElementById('sm-lote').value.trim(), el = document.getElementById('sm-lote-info'), o = _smOnde(v);
+  if (!v) { el.textContent = ''; return; }
+  el.style.color = o ? '#15803d' : '#92400e';
+  el.textContent = !o ? 'Não está nas câmaras. Ao registar, a app pergunta quantas há ao todo e o resto fica disponível para todos.'
+    : 'Este lote tem ' + o.qtd + ' un ' + (o.requeijao ? 'no stock de requeijão' : 'na câmara ' + o.camara) + ': vai descontar daí.';
+}
+function registarSaidaManual() {
+  if (!temPermissao('admin')) return;
+  var val = function (c) { return document.getElementById('sm-' + c).value.trim(); };
+  var erro = function (t) { mostrarStatus('status-sm', '⚠️ ' + t, 'error'); };
+  var cliente = val('cliente'), artigo = val('artigo'), lote = val('lote'), data = val('data'), validade = val('validade');
+  var qtd = Number(val('qtd')), kg = val('kg') ? _talNum(val('kg').replace(/kg/i, '')) : null;
+  if (!cliente) return erro('Indique o cliente.');
+  if (!data) return erro('Indique a data da saída.');
+  if (!artigo) return erro('Indique o artigo.');
+  if (!lote) return erro('Indique o lote. É preciso para a rastreabilidade.');
+  if (!(qtd > 0) || qtd % 1) return erro('Indique a quantidade em unidades inteiras.');
+  if (kg !== null && !(kg > 0)) return erro('O peso está mal escrito. Use por exemplo 4,5.');
+  if (!validade) return erro('Indique a validade.');
+
+  var ehRQ = _artigoEhRequeijao(artigo), o = _smOnde(lote);
+  if (!o) {
+    // Lote novo: primeiro fica em stock para todos, depois sai daí
+    abrirNovoLote({ lote: lote, artigo: artigo, validade: validade, minimo: qtd, depois: function () { registarSaidaManual(); } });
+    return;
+  }
+  if (!!o.requeijao !== ehRQ) return erro('O lote ' + lote + ' é de ' + (o.requeijao ? 'requeijão' : 'queijo') + ' e o artigo não. Confirme.');
+  lote = o.lote.lote;
+  if (o && o.camara) {
+    var bl = verificarBloqueio30dias(o.lote);
+    if (bl.bloqueado && !confirm('🔒 DOP com ' + bl.diasPassados + ' dias de cura (mínimo 31).\n\nAutoriza a saída antecipada?')) return;
+  }
+  var desconta = o ? Math.min(o.qtd, qtd) : 0;
+  if (o && qtd > o.qtd && !confirm('O lote ' + lote + ' só tem ' + o.qtd + ' un em stock e a saída é de ' + qtd + '.\n\nDescontam-se as ' + o.qtd + ' e o lote fica a zero. Continuar?')) return;
+
+  var hora = new Date(), quando = new Date(data + 'T00:00:00');
+  quando.setHours(hora.getHours(), hora.getMinutes(), hora.getSeconds());
+  var id;
+  if (ehRQ) {
+    id = 'rqs_' + Date.now();
+    var tipo = _tipoRequeijaoDoArtigo(artigo), emb = [];
+    window._avisosEmbalagem = [];
+    try { emb = consumirEmbalagem(_artigoRQDoTipo(tipo), qtd, { data: quando.toISOString(), origemId: id, origem: 'saida-requeijao', loteProducao: lote, obs: 'Cliente: ' + cliente }); } catch (e) {}
+    var lista = getSaidasRequeijao();
+    lista.unshift({ id: id, data: data, cliente: cliente, tipo: tipo, artigo: artigo, quantidadeTotal: qtd,
+      alocacoes: [{ lote: lote, quantidade: qtd, validade: validade }],
+      embalagem: emb.map(function (c) { return { material: c.material, lote: c.lote, quantidade: c.quantidade, unidade: c.unidade }; }),
+      manual: true, obs: val('obs'), criadoEm: quando.toISOString() });
+    salvarSaidasRequeijao(lista);
+  } else {
+    id = Date.now();
+    if (o) {
+      var e = getEstado(), arr = e[o.camara], l = arr.find(function (x) { return x.lote === lote && x.qtd > 0; });
+      l.qtd -= desconta;
+      if (l.qtd <= 0) arr.splice(arr.indexOf(l), 1);
+      salvarEstado(e);
+      atualizarResumoCamaras();
+    }
+    var reg = { id: id, lote: lote, artigo: artigo, tipo: _tipoDoLote(lote), qtdSaida: qtd, kg: kg, validade: validade,
+      data: quando.toISOString(), dataFormatada: dataFormatada(quando), camara: o ? o.camara : null, operacao: 'saida', manual: true,
+      registadoPor: (_utilizadorAtual && _utilizadorAtual.nome) || '', obs: val('obs'), encomendaId: null, clienteManual: cliente, encPapel: null };
+    addHistorico(reg);
+    enviarParaCloud(reg);
+  }
+  _smFeitas.push({ id: String(id), cliente: cliente });
+  // Cliente e data ficam, para juntar mais artigos à mesma venda
+  ['artigo', 'lote', 'qtd', 'kg', 'validade', 'obs'].forEach(function (c) { document.getElementById('sm-' + c).value = ''; });
+  _smLote();
+  mostrarStatus('status-sm', '✅ ' + artigo + ' · ' + qtd + ' un · lote ' + lote + '. Ficam ' + (o.qtd - desconta) + ' un em stock para todos.', 'success');
+  _smMostrarFeitas(cliente);
+}
+function _smMostrarFeitas(cliente) {
+  var ids = _smFeitas.filter(function (x) { return _norm(x.cliente) === _norm(cliente) && !_vendaDaSaida(x.id); }).map(function (x) { return x.id; });
+  var d = document.getElementById('sm-feitas');
+  d.style.display = ids.length ? 'block' : 'none';
+  d.innerHTML = '<div style="font-size:12px;font-weight:800;color:#15803d;margin-bottom:8px">' + _esc(cliente) + ': ' + ids.length + (ids.length === 1 ? ' artigo registado' : ' artigos registados')
+    + '. Pode juntar mais, preenchendo outra vez.</div><button onclick="abrirTalaoSaidas([' + ids.map(function (i) { return '\'' + i + '\''; }).join(',') + '])" style="width:100%;padding:14px;background:#15803d;color:white;border:none;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer">🧾 Imprimir talão no escritório</button>';
+}
+window.abrirSaidaManual = abrirSaidaManual; window.registarSaidaManual = registarSaidaManual; window._smLote = _smLote;
+
+// Venda de requeijão a partir de "Saídas sem encomenda"
+function _stockNoBotaoRequeijao() {
+  var el = document.getElementById('saida-rq-stock');
+  if (!el) return;
+  var lotes = getLotesRequeijaoStockFIFO().filter(function (l) { return l.restante > 0.0001; });
+  var un = lotes.reduce(function (a, l) { return a + l.restante; }, 0);
+  el.textContent = lotes.length ? _dv('ver-enc-expedidas', 'unidades', Math.round(un * 100) / 100) + ' un em stock · ' + lotes.length + (lotes.length === 1 ? ' lote' : ' lotes')
+    : 'Sem stock: registe ou conclua a produção';
+}
+function abrirVendaRequeijao() {
+  irPara('screen-rq-saidas');
+  setTimeout(function () {
+    var c = document.getElementById('rqs-cliente');
+    if (c && _navCurrent === 'screen-rq-saidas') { c.scrollIntoView({ block: 'center' }); c.focus({ preventScroll: true }); }
+  }, 120);
+}
+window.abrirVendaRequeijao = abrirVendaRequeijao;
+
 function inicializarSaidasRequeijao() {
+  var pos = document.getElementById('rqs-pos'); if (pos) pos.style.display = 'none';
+  var bf = document.getElementById('rqs-btn-fechar-dia');
+  if (bf) bf.style.display = (temPermissao('requeijao') || temPermissao('admin')) ? '' : 'none';
   var c = document.getElementById('rqs-cliente'); if (c) c.value = '';
   var q = document.getElementById('rqs-quantidade'); if (q) q.value = '';
   var v = document.getElementById('rqs-validade'); if (v) v.value = '';
@@ -16830,6 +17193,11 @@ function registarSaidaRequeijao() {
   renderizarSaidasRequeijao();
   renderizarStockLotesRequeijao();
   try { renderizarStockEmbalagem(); renderizarConsumosEmbalagem(); } catch (e) {}
+  var pos = document.getElementById('rqs-pos');
+  pos.innerHTML = '<div style="background:#f0fdf4;border:2px solid #86efac;border-radius:12px;padding:10px">'
+    + '<div style="font-size:12px;font-weight:800;color:#15803d;margin-bottom:8px">✅ ' + _esc(cliente) + ' · ' + qtd + ' un · ' + _esc(artigoRQ) + '</div>'
+    + '<button onclick="abrirTalaoSaidas([\'' + saidaId + '\'])" style="display:block;width:100%;padding:14px;background:#15803d;color:white;border:none;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer">🧾 Imprimir talão no escritório</button></div>';
+  pos.style.display = 'block';
 }
 window.registarSaidaRequeijao = registarSaidaRequeijao;
 
@@ -16880,7 +17248,7 @@ function renderizarSaidasRequeijao() {
       + '<div style="font-size:12px;color:#374151">' + s.quantidadeTotal + ' un · ' + (s.tipo === 'embalado' ? 'Embalado (cuvete)' : 'Embrulhado (papel)') + '</div>'
       + '<div style="font-size:11px;color:#6b7280;margin-top:4px">Lotes: ' + lotesTxt + '</div>'
       + '<div style="font-size:11px;color:#6b7280">Validade: ' + validadesTxt + '</div>'
-      + '<button onclick="apagarSaidaRequeijao(\'' + s.id + '\')" style="margin-top:6px;padding:5px 10px;background:#fee2e2;color:#dc2626;border:none;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer">🗑 Remover</button>'
+      + (!(temPermissao('requeijao') || temPermissao('admin')) ? '' : '<button onclick="apagarSaidaRequeijao(\'' + s.id + '\')" style="margin-top:6px;padding:5px 10px;background:#fee2e2;color:#dc2626;border:none;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer">🗑 Remover</button>')
       + '</div>';
   }).join('');
 }
@@ -20368,6 +20736,7 @@ const SCREEN_PERMISSOES = {
   'screen-enc-hub': 'encomendas',
   'screen-enc-lista': 'encomendas',
   'screen-saidas-hist': 'encomendas',
+  'screen-saida-manual': 'admin',
   'screen-enc-nova': 'criar-enc',
   'screen-export': 'ver-relatorios',
   'screen-admin': 'admin',
@@ -28326,7 +28695,9 @@ function _renderPrepLinhas() {
     var found = l.lote ? lotesDisp.find(function(d){ return d.lote===l.lote; }) : null;
     var infoBlock = '';
     if (l.lote) {
-      var dispStr = found ? ('disp. '+found.qtd+' un') : '\u26a0\ufe0f n\xe3o encontrado';
+      var ehRQ = _artigoEhRequeijao(l.artigo);
+      var rqLote = ehRQ ? getLotesRequeijaoStockFIFO().find(function (x) { return x.lote === l.lote; }) : null;
+      var dispStr = rqLote ? ('disp. '+rqLote.restante+' un') : found ? ('disp. '+found.qtd+' un') : '\u26a0\ufe0f n\xe3o encontrado';
       // Check reference mismatch
       var refMismatch = false;
       if (found && found.referencia && l.artigo) {
@@ -28336,7 +28707,7 @@ function _renderPrepLinhas() {
         else if ((artigoN.includes('pequen') || artigoN.endsWith(' p')) && refLoteUp !== 'P') refMismatch = true;
       }
       infoBlock = '<div id="prep-info-'+i+'" style="background:'+(refMismatch?'#fef2f2':'#eff6ff')+';border:2px solid '+(refMismatch?'#fca5a5':'#bfdbfe')+';border-radius:8px;padding:8px 10px;margin-top:8px">'
-        +'<div style="font-size:12px;font-weight:800;color:#1e40af">C'+(l.camara||'?')+' \xb7 '+_dv('encomendas', 'lotes', l.lote)+' \xb7 '+_dv('encomendas', 'unidades', dispStr)+'</div>'
+        +'<div style="font-size:12px;font-weight:800;color:#1e40af">'+(ehRQ ? 'Requeijão' : 'C'+(l.camara||'?'))+' \xb7 '+_dv('encomendas', 'lotes', l.lote)+' \xb7 '+_dv('encomendas', 'unidades', dispStr)+'</div>'
         +(l.validade
           ? '<div style=\"font-size:11px;color:#92400e;font-weight:700;margin-top:2px\">\u2705 '+l.validade+' \u2014 <button type=\"button\" onclick=\"_editarValidadeLinha('+i+')\" style=\"font-size:10px;background:#fef3c7;border:1px solid #fbbf24;border-radius:4px;padding:2px 7px;cursor:pointer;color:#92400e;font-weight:700\">editar</button></div>'
           : '<div style=\"font-size:12px;color:#dc2626;font-weight:800;margin-top:4px\">\u26a0\ufe0f Sem validade \u2014 <button type=\"button\" onclick=\"_editarValidadeLinha('+i+')\" style=\"font-size:12px;background:#fee2e2;border:2px solid #fca5a5;border-radius:7px;padding:3px 10px;cursor:pointer;color:#dc2626;font-weight:800\">Introduzir validade</button></div>')
@@ -28375,7 +28746,7 @@ function _buscarInfoLote(loteStr) {
     var found = (e[c]||[]).find(function(l){ return (l.lote||'').toLowerCase()===low; });
     if (found) {
       var bl = verificarBloqueio30dias(found);
-      return {camara:c, validade:found.validade||'', bloqueado:bl.bloqueado, diasPassados:bl.diasPassados||0};
+      return {camara:c, qtd:found.qtd, validade:found.validade||'', bloqueado:bl.bloqueado, diasPassados:bl.diasPassados||0};
     }
   }
   // 2. Histórico de saídas anteriores (lote já expedido)
@@ -28391,7 +28762,7 @@ function _buscarInfoLote(loteStr) {
     var found2 = (e[c2]||[]).find(function(l){ return (l.lote||'').toLowerCase()===low; });
     if (found2) {
       var bl2 = verificarBloqueio30dias(found2);
-      return {camara:c2, validade:found2.validade||'', bloqueado:bl2.bloqueado, diasPassados:bl2.diasPassados||0};
+      return {camara:c2, qtd:found2.qtd, validade:found2.validade||'', bloqueado:bl2.bloqueado, diasPassados:bl2.diasPassados||0};
     }
   }
   return {camara:null, validade:'', bloqueado:false};
@@ -28853,6 +29224,12 @@ function abrirLotePicker(idx) {
   else if (refInferida === 'PP' || refInferida === 'PPP' || artigo.includes('fatia')) camarasQueijo = [1,2,5];
   else camarasQueijo = [1,2];
 
+  // Lotes que o administrador pôs disponíveis: aparecem mesmo estando numa
+  // câmara que esta lista normalmente não mostra para este artigo.
+  var _postos = function (c) { return (e[c] || []).filter(function (l) { return l.postoDisponivel && l.qtd > 0 && (!tipoFiltro || l.tipo === tipoFiltro); }); };
+  var _camExtra = [4, 5].filter(function (c) { return camarasQueijo.indexOf(c) < 0 && _postos(c).length; });
+  camarasQueijo = camarasQueijo.concat(_camExtra);
+
   var cores = {1:'#1e40af',2:'#1e40af',3:'#15803d',4:'#92400e',5:'#7f1d1d'};
   var bgs   = {1:'#dbeafe',2:'#dbeafe',3:'#dcfce7',4:'#fef3c7',5:'#fff1f2'};
   var bds   = {1:'#bfdbfe',2:'#bfdbfe',3:'#86efac',4:'#fbbf24',5:'#fca5a5'};
@@ -28903,6 +29280,8 @@ function abrirLotePicker(idx) {
         var lr = lotesC.filter(function(l){ return (l.referencia||'').toUpperCase()===refInferida; });
         if (lr.length) lotesC = lr;
       }
+      if (_camExtra.indexOf(c) >= 0) lotesC = _postos(c);
+      else _postos(c).forEach(function (l) { if (lotesC.indexOf(l) < 0) lotesC.push(l); });
       html += '<div>'
         +'<div style="font-size:11px;font-weight:800;text-transform:uppercase;color:'+cores[c]+';margin-bottom:6px;text-align:center;background:'+bgs[c]+';border:1px solid '+bds[c]+';border-radius:8px;padding:4px">Camara '+c+'</div>';
       if (!lotesC.length) {
@@ -29172,7 +29551,9 @@ function _confirmarEnvioExpedicao(fecharDireto) {
     _mostrarOpcoesSaida(enc);
   } else {
     mostrarStatus('status-enc-prep','\u2713 Encomenda #'+enc.nr+' enviada para Expedi\xe7\xe3o!','success');
-    setTimeout(function(){ renderizarEncomendas(); irPara('screen-enc-lista'); }, 1800);
+    // Só volta à lista se ainda cá estiver: quem já seguiu para outro ecrã não é puxado para trás
+    var _desta = _prepEncId;
+    setTimeout(function(){ renderizarEncomendas(); if (_navCurrent === 'screen-enc-preparar' && _prepEncId === _desta) irPara('screen-enc-lista'); }, 1800);
   }
 }
 
@@ -29243,6 +29624,25 @@ function enviarParaExpedicao() {
   if (semLote.length) {
     mostrarStatus('status-enc-prep', '⚠️ ' + semLote.length + ' linha(s) sem lote. Atribua o lote antes de enviar.', 'error');
     return;
+  }
+
+  if (temPermissao('admin')) {
+    var _ix = _prepLinhas.findIndex(function (l) { return !_smOnde(l.lote); });
+    if (_ix >= 0) {
+      var _lin = _prepLinhas[_ix], _vp = String(_lin.validade || '').split('/');
+      abrirNovoLote({ lote: _lin.lote, artigo: _lin.artigo, validade: _vp.length === 3 ? _vp.reverse().join('-') : '', 
+        minimo: _prepLinhas.reduce(function (a, l) { return a + (l.lote === _lin.lote ? (Number(l.qtd) || 0) : 0); }, 0),
+        depois: function (lote) {
+          _prepLinhas.forEach(function (l) {
+            if (l.lote !== lote) return;
+            var inf = _buscarInfoLote(lote);
+            l.camara = inf.camara; if (inf.validade) l.validade = inf.validade;
+          });
+          _renderPrepLinhas();
+          enviarParaExpedicao();
+        } });
+      return;
+    }
   }
 
   // DOP: conferência das marcas de caseína. Uma marca que não pertença ao
@@ -30459,8 +30859,35 @@ function abrirTalao(expId) {
   var exp = getExpedicoes().find(function (e) { return e.id === expId; });
   if (!exp) return;
   if (exp.estado !== 'expedida') { alert('Finalize primeiro a expedição.'); return; }
+  // Expedição feita a partir de uma saída sem encomenda: a venda é a mesma,
+  // por isso usa-se o talão dessa saída e não um segundo.
+  if (exp.histId && _saidaPorId(exp.histId)) { abrirTalaoSaidas([exp.histId]); return; }
   _talCtx = { id: exp.id, avulsa: false, nr: String(exp.nr == null ? '' : exp.nr), cliente: exp.cliente || '',
     data: String(exp.dataExpedicao || exp.dataCriacao || ''), linhas: exp.linhas || [], talao: exp.talao || null };
+  _talDesenhar();
+}
+
+// Uma saída sem encomenda, de queijo (histórico) ou de requeijão, num só formato
+function _saidaPorId(id) {
+  id = String(id);
+  var h = _saidasSemEnc().find(function (x) { return String(x.id) === id; });
+  if (h) return { id: id, data: String(h.data || ''), cliente: h.clienteManual || '', papel: h.encPapel || '',
+    linha: { artigo: _artigoDaSaida(h), lote: h.lote || '', validade: _talValidade(h.validade),
+      qtd: h.qtdSaida || h.qtd || 0, caixas: 0, kg: h.kg || null, vendaUnidade: false } };
+  var q = getSaidasRequeijao().find(function (x) { return String(x.id) === id; });
+  if (q) return { id: id, data: String(q.criadoEm || q.data || ''), cliente: q.cliente || '', papel: '', linha: _linhaRequeijao(q) };
+  return null;
+}
+function _linhaRequeijao(q) {
+  var al = q.alocacoes || [];
+  return { artigo: q.artigo || 'Requeijão', lote: al.map(function (a) { return a.lote; }).join(' + '),
+    validade: _talValidade((al[0] || {}).validade), qtd: q.quantidadeTotal || 0, caixas: 0, kg: null, vendaUnidade: true };
+}
+// Volta a abrir uma venda já pedida, para corrigir ou repetir
+function _talReabrir(ven) {
+  _talCtx = { id: ven.id, avulsa: true, nr: ven.talao.nr, cliente: ven.talao.cliente, data: ven.talao.dataExpedicao,
+    saidas: ven.saidas, talao: ven.talao,
+    linhas: ven.talao.linhas.map(function (l) { return Object.assign({}, l, { vendaUnidade: false }); }) };
   _talDesenhar();
 }
 
@@ -30468,7 +30895,6 @@ function abrirTalao(expId) {
 function abrirTalaoSaidas(ids) {
   ids = (ids || []).map(String);
   if (!ids.length) return;
-  // Se uma delas já tem talão, abre-se essa venda inteira para corrigir ou repetir
   var ven = null;
   ids.forEach(function (id) { ven = ven || _vendaDaSaida(id); });
   if (ven) {
@@ -30476,22 +30902,37 @@ function abrirTalaoSaidas(ids) {
       alert('Uma das saídas escolhidas já tem talão. Escolha só as que ainda não têm.');
       return;
     }
-    _talCtx = { id: ven.id, avulsa: true, nr: ven.talao.nr, cliente: ven.talao.cliente, data: ven.talao.dataExpedicao,
-      saidas: ven.saidas, talao: ven.talao,
-      linhas: ven.talao.linhas.map(function (l) { return Object.assign({}, l, { vendaUnidade: false }); }) };
-    _talDesenhar();
+    _talReabrir(ven);
     return;
   }
-  var hs = _saidasSemEnc().filter(function (h) { return ids.indexOf(String(h.id)) >= 0; });
+  var hs = ids.map(_saidaPorId).filter(Boolean);
   if (!hs.length) { alert('Não encontrei esta saída no histórico.'); return; }
-  hs.sort(function (a, b) { return String(a.data) < String(b.data) ? -1 : 1; });
-  _talCtx = { id: 'ven_' + hs[0].id, avulsa: true, nr: (hs.find(function (h) { return h.encPapel; }) || {}).encPapel || '',
-    cliente: (hs.find(function (h) { return h.clienteManual; }) || {}).clienteManual || '',
-    data: String(hs[0].data || ''), saidas: hs.map(function (h) { return String(h.id); }), talao: null,
-    linhas: hs.map(function (h) {
-      return { artigo: _artigoDaSaida(h), lote: h.lote || '', validade: _talValidade(h.validade),
-        qtd: h.qtdSaida || h.qtd || 0, caixas: 0, kg: h.kg || null, vendaUnidade: false };
-    }) };
+  hs.sort(function (a, b) { return a.data < b.data ? -1 : 1; });
+  _talCtx = { id: 'ven_' + hs[0].id, avulsa: true, nr: (hs.find(function (h) { return h.papel; }) || {}).papel || '',
+    cliente: (hs.find(function (h) { return h.cliente; }) || {}).cliente || '', data: hs[0].data,
+    saidas: hs.map(function (h) { return h.id; }), talao: null, linhas: hs.map(function (h) { return h.linha; }) };
+  _talDesenhar();
+}
+
+// Talão de uma encomenda fechada diretamente, sem passar pela Expedição
+function _linhasDaEncomenda(enc) {
+  var arts = {};
+  (enc.linhas || []).forEach(function (l) { if (l.artigo) arts[l.artigo] = 1; });
+  var nomes = Object.keys(arts);
+  return (enc.lotes || []).map(function (l) {
+    // Só se assume o artigo quando a encomenda tem um único; senão vai pelo tipo do lote
+    return { artigo: l.artigo || (nomes.length === 1 ? nomes[0] : '') || (nomes.length ? _artigoDaSaida(l) : (enc.artigo || _artigoDaSaida(l))),
+      lote: l.lote || '', validade: _talValidade(l.validade), qtd: l.qtd || 0, caixas: 0,
+      kg: parseFloat(l.kg) > 0 ? parseFloat(l.kg) : null, vendaUnidade: !!l.vendaUnidade };
+  });
+}
+function abrirTalaoEncomenda(encId) {
+  var enc = getEncomendas().find(function (e) { return e.id === encId; });
+  if (!enc) return;
+  var ven = _vendaDaSaida('enc_' + encId);
+  if (ven) { _talReabrir(ven); return; }
+  _talCtx = { id: 'ven_enc_' + encId, avulsa: true, nr: String(enc.nr == null ? '' : enc.nr), cliente: enc.cliente || '',
+    data: String(enc.dataConclusao || ''), saidas: ['enc_' + encId], talao: null, linhas: _linhasDaEncomenda(enc) };
   _talDesenhar();
 }
 
@@ -30501,7 +30942,7 @@ function _talDesenhar() {
   var cx = 'padding:11px;font-size:16px;font-weight:700;border:2px solid #e5e7eb;border-radius:10px;box-sizing:border-box;background:white;color:#1e3a5f';
   var h = '<div style="background:white;border-radius:20px;padding:20px;width:100%;max-width:440px;max-height:90vh;overflow-y:auto;box-sizing:border-box">'
     + '<div style="font-size:17px;font-weight:900;color:#1e3a5f">🧾 Talão no escritório</div>'
-    + '<div style="font-size:13px;color:#6b7280;margin:2px 0 12px">' + (x.avulsa ? 'Saída sem encomenda' : '#' + _esc(x.nr) + ' — ' + _esc(x.cliente)) + '</div>';
+    + '<div style="font-size:13px;color:#6b7280;margin:2px 0 12px">' + (x.id.indexOf('ven_enc_') === 0 ? 'Encomenda #' + _esc(x.nr) : x.avulsa ? 'Saída sem encomenda' : '#' + _esc(x.nr) + ' — ' + _esc(x.cliente)) + '</div>';
   if (t) h += '<div style="background:#fef3c7;color:#92400e;border-radius:10px;padding:10px;font-size:12px;font-weight:700;margin-bottom:12px">Já foi pedido em '
     + _esc(t.pedidoFmt) + (t.por ? ' por ' + _esc(t.por) : '') + '. Se enviar outra vez, sai um talão novo e a venda é atualizada, não duplicada.</div>';
   if (x.avulsa) {
@@ -30611,24 +31052,81 @@ function enviarTalao() {
   var msg = '🧾 Talão pedido. Sai no escritório quando o Excel dos talões o receber.';
   if (x.avulsa) {
     _saidasEscolhidas = {};
-    mostrarStatus('status-saida', msg, 'success');
+    mostrarStatus({ 'screen-rq-saidas': 'status-rqs', 'screen-saida-manual': 'status-sm' }[_navCurrent] || 'status-saida', msg, 'success');
+    if (_navCurrent === 'screen-saida-manual') document.getElementById('sm-feitas').style.display = 'none';
     mostrarStatus('status-saidas-hist', msg, 'success');
-    if (_navCurrent === 'screen-saidas-hist') renderSaidasSemEnc();
   } else {
     if (_expDetId === reg.id) _renderExpDet(reg);
     mostrarStatus('status-exp-det', msg, 'success');
+    mostrarStatus('status-saidas-hist', msg, 'success');
   }
+  if (_navCurrent === 'screen-saidas-hist') renderHistSaidas();
 }
 
-// ── Histórico das saídas sem encomenda ──────────────────────────
-var _saidasEscolhidas = {};
-function abrirSaidasSemEnc() {
-  _saidasEscolhidas = {};
+// ── Histórico de saídas: tudo o que saiu, com e sem encomenda ───
+var _saidasEscolhidas = {}, _histFiltro = 'tudo', _histMax = 100;
+
+// Junta as quatro origens. Cada saída entra UMA vez, pelo registo mais completo.
+function _todasAsSaidas() {
+  var out = [], exps = getExpedicoes(), sem = _saidasSemEnc(), comExp = {}, idsExp = {};
+  exps.forEach(function (e) { idsExp[e.id] = 1; if (e.estado === 'expedida' && e.encId) comExp[e.encId] = 1; });
+
+  // 1) Expedições concluídas
+  exps.forEach(function (e) {
+    if (e.estado !== 'expedida') return;
+    var avulsa = !e.encId;
+    // Nasceu de uma saída sem encomenda, que já aparece no ponto 3
+    if (avulsa && (e.linhas || []).every(function (l) {
+      return sem.some(function (h) {
+        return e.histId ? String(h.id) === String(e.histId) : (h.lote === l.lote && Number(h.qtdSaida) === Number(l.qtd));
+      });
+    })) return;
+    out.push({ com: !avulsa, data: String(e.dataExpedicao || e.dataCriacao || ''), nr: e.nr, cliente: e.cliente || '',
+      linhas: e.linhas || [], obs: e.obs || '', etiqueta: 'Expedição', talao: e.talao || null,
+      ver: "abrirExpDetalhe('" + e.id + "')", pedir: "abrirTalao('" + e.id + "')" });
+  });
+
+  // 2) Encomendas com saídas registadas que não passaram pela Expedição
+  getEncomendas().forEach(function (enc) {
+    if (comExp[enc.id] || !(enc.lotes || []).length) return;
+    var ult = getHistorico().find(function (h) { return h.operacao === 'saida' && h.encomendaId === enc.id; });
+    var ven = _vendaDaSaida('enc_' + enc.id), fechada = enc.estado === 'concluida';
+    out.push({ com: true, data: String((ult && ult.data) || enc.dataConclusao || enc.dataCriacao || enc.data || ''), nr: enc.nr, cliente: enc.cliente || '',
+      linhas: _linhasDaEncomenda(enc), obs: enc.obs || '',
+      etiqueta: fechada ? 'Fechada sem expedição' : (enc.estado === 'em-expedicao' ? 'Ainda na expedição' : 'Encomenda parcial'),
+      talao: ven && ven.talao, ver: "abrirEncomenda('" + enc.id + "')",
+      pedir: fechada ? "abrirTalaoEncomenda('" + enc.id + "')" : '' });
+  });
+
+  // 3) Saídas de câmara sem encomenda
+  sem.forEach(function (h) {
+    var ven = _vendaDaSaida(h.id), x = _saidaPorId(h.id);
+    out.push({ com: false, id: String(h.id), data: String(h.data || ''), nr: '', cliente: h.clienteManual || (h.encPapel ? 'Enc. papel ' + h.encPapel : ''),
+      linhas: [Object.assign({ camara: h.camara }, x.linha)], obs: h.obs || '', etiqueta: h.manual ? 'Manual' : '', talao: ven && ven.talao,
+      pedir: "abrirTalaoSaidas(['" + h.id + "'])" });
+  });
+
+  // 4) Requeijão saído pelo seu próprio ecrã (o das expedições já está no ponto 1)
+  getSaidasRequeijao().forEach(function (q) {
+    if (q.origemEncomenda && idsExp[q.origemEncomenda]) return;
+    var ven = _vendaDaSaida(q.id);
+    out.push({ com: !!q.origemEncomenda, id: String(q.id), data: String(q.criadoEm || q.data || ''), nr: '', cliente: q.cliente || '',
+      linhas: [_linhaRequeijao(q)], obs: q.obs || '', etiqueta: q.manual ? 'Requeijão · Manual' : 'Requeijão', talao: ven && ven.talao,
+      pedir: "abrirTalaoSaidas(['" + q.id + "'])" });
+  });
+
+  return out.sort(function (a, b) { return a.data < b.data ? 1 : (a.data > b.data ? -1 : 0); });
+}
+
+function abrirHistSaidas() {
+  _saidasEscolhidas = {}; _histFiltro = 'tudo'; _histMax = 100;
   document.getElementById('saidas-hist-q').value = '';
   document.getElementById('status-saidas-hist').className = 'status';
-  renderSaidasSemEnc();
+  renderHistSaidas();
   irPara('screen-saidas-hist');
 }
+function _histFiltrar(f) { _histFiltro = f; _histMax = 100; _saidasEscolhidas = {}; renderHistSaidas(); }
+function _histMais() { _histMax += 100; renderHistSaidas(); }
 function _escolherSaida(id, sim) {
   if (sim) _saidasEscolhidas[id] = true; else delete _saidasEscolhidas[id];
   _botaoSaidasEscolhidas();
@@ -30638,32 +31136,49 @@ function _botaoSaidasEscolhidas() {
   b.style.display = n ? 'block' : 'none';
   b.textContent = '🧾 Um talão com ' + n + (n === 1 ? ' saída' : ' saídas');
 }
-function renderSaidasSemEnc() {
-  var q = _norm(document.getElementById('saidas-hist-q').value);
-  var M = 'ver-enc-expedidas';
-  var hs = _saidasSemEnc().filter(function (h) {
-    return !q || _norm([h.lote, h.clienteManual, h.encPapel, h.dataFormatada, h.obs].join(' ')).indexOf(q) >= 0;
-  }).sort(function (a, b) { return String(a.data) < String(b.data) ? 1 : -1; });
-  var dia = '', out = '';
-  hs.forEach(function (h) {
-    var d = _talValidade(String(h.data || '').slice(0, 10));
-    if (d !== dia) { dia = d; out += '<div style="font-size:12px;font-weight:800;color:#6b7280;margin:14px 2px 6px">' + _esc(d) + '</div>'; }
-    var v = _vendaDaSaida(h.id), id = _esc(String(h.id));
-    out += '<div style="background:white;border:2px solid ' + (v ? '#bbf7d0' : '#e5e7eb') + ';border-radius:14px;padding:12px;margin-bottom:8px;display:flex;gap:10px;align-items:center">'
-      + (v ? '' : '<input type="checkbox" aria-label="Escolher saída" onchange="_escolherSaida(\'' + id + '\',this.checked)"' + (_saidasEscolhidas[id] ? ' checked' : '') + ' style="width:22px;height:22px;flex-shrink:0">')
-      + '<div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:800;color:#1e3a5f">' + _esc(_dv(M, 'clientes', h.clienteManual || (h.encPapel ? 'Enc. papel ' + h.encPapel : 'Sem cliente'))) + '</div>'
-      + '<div style="font-size:12px;color:#6b7280;margin-top:2px">Lote ' + _esc(_dv(M, 'lotes', h.lote)) + ' · ' + _dv(M, 'unidades', h.qtdSaida || h.qtd || 0) + ' un'
-      + (h.kg ? ' · ' + _dv(M, 'pesos', String(h.kg).replace('.', ',')) + ' kg' : '') + ' · C' + _esc(h.camara) + '</div>'
-      + (h.obs ? '<div style="font-size:11px;color:#9ca3af;margin-top:2px">📝 ' + _esc(h.obs) + '</div>' : '')
-      + (v ? '<div style="font-size:11px;font-weight:700;color:#15803d;margin-top:2px">Talão pedido em ' + _esc(v.talao.pedidoFmt) + '</div>' : '') + '</div>'
-      + '<button onclick="abrirTalaoSaidas([\'' + id + '\'])" style="flex-shrink:0;padding:10px 12px;border:none;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;background:' + (v ? '#f3f4f6;color:#374151' : '#15803d;color:white') + '">🧾 ' + (v ? 'Repetir' : 'Talão') + '</button></div>';
+function renderHistSaidas() {
+  var q = _norm(document.getElementById('saidas-hist-q').value), M = 'ver-enc-expedidas';
+  var todas = _todasAsSaidas().filter(function (x) {
+    if (!q) return true;
+    return _norm([x.cliente, x.nr ? '#' + x.nr : '', _talValidade(x.data), x.obs, x.etiqueta].concat(x.linhas.map(function (l) {
+      return (l.artigo || '') + ' ' + (l.lote || '');
+    })).join(' ')).indexOf(q) >= 0;
   });
+  var nCom = todas.filter(function (x) { return x.com; }).length;
+  document.getElementById('saidas-hist-filtros').innerHTML = [['tudo', 'Todas', todas.length], ['com', 'Com encomenda', nCom], ['sem', 'Sem encomenda', todas.length - nCom]].map(function (f) {
+    var on = _histFiltro === f[0];
+    return '<button onclick="_histFiltrar(\'' + f[0] + '\')" aria-pressed="' + on + '" style="flex:1;padding:11px 4px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;border:2px solid '
+      + (on ? '#1e3a5f;background:#1e3a5f;color:white' : '#e5e7eb;background:white;color:#374151') + '">' + f[1] + '<br><span style="font-size:15px">' + f[2] + '</span></button>';
+  }).join('');
+  var lista = todas.filter(function (x) { return _histFiltro === 'tudo' || x.com === (_histFiltro === 'com'); });
+  var dia = null, out = '';
+  lista.slice(0, _histMax).forEach(function (x) {
+    var d = _talValidade(x.data) || 'Sem data';
+    if (d !== dia) { dia = d; out += '<div style="font-size:12px;font-weight:800;color:#6b7280;margin:14px 2px 6px">' + _esc(d) + '</div>'; }
+    var id = x.id ? _esc(x.id) : '', escolhe = id && !x.talao && !x.com;
+    out += '<div style="background:white;border:2px solid ' + (x.talao ? '#bbf7d0' : '#e5e7eb') + ';border-radius:14px;padding:12px;margin-bottom:8px;display:flex;gap:10px;align-items:center">'
+      + (escolhe ? '<input type="checkbox" aria-label="Escolher saída" onchange="_escolherSaida(\'' + id + '\',this.checked)"' + (_saidasEscolhidas[id] ? ' checked' : '') + ' style="width:22px;height:22px;flex-shrink:0">' : '')
+      + '<div style="flex:1;min-width:0"' + (x.ver ? ' role="button" onclick="' + _esc(x.ver) + '"' : '') + '>'
+      + '<span style="display:inline-block;font-size:10px;font-weight:800;border-radius:6px;padding:2px 7px;margin-bottom:4px;' + (x.com ? 'background:#ede9fe;color:#5b21b6' : 'background:#fef3c7;color:#92400e') + '">'
+      + (x.com ? 'Com encomenda' + (x.nr ? ' #' + _esc(x.nr) : '') : 'Sem encomenda') + (x.etiqueta ? ' · ' + x.etiqueta : '') + '</span>'
+      + '<div style="font-size:14px;font-weight:800;color:#1e3a5f">' + _esc(_dv(M, 'clientes', x.cliente || 'Sem cliente')) + '</div>'
+      + x.linhas.map(function (l) {
+          var kg = !l.vendaUnidade && parseFloat(l.kg) > 0 ? ' · ' + _dv(M, 'pesos', String(parseFloat(l.kg)).replace('.', ',')) + ' kg' : '';
+          return '<div style="font-size:12px;color:#6b7280;margin-top:2px;overflow-wrap:anywhere">' + _esc(l.artigo || '') + ' · Lote ' + _esc(_dv(M, 'lotes', l.lote || '—')) + ' · ' + _dv(M, 'unidades', Number(l.qtd) || 0) + ' un' + kg + '</div>';
+        }).join('')
+      + (x.obs ? '<div style="font-size:11px;color:#9ca3af;margin-top:2px">📝 ' + _esc(x.obs) + '</div>' : '')
+      + (x.talao ? '<div style="font-size:11px;font-weight:700;color:#15803d;margin-top:2px">Talão pedido em ' + _esc(x.talao.pedidoFmt) + '</div>' : '') + '</div>'
+      + (x.pedir ? '<button onclick="' + _esc(x.pedir) + '" style="flex-shrink:0;padding:10px 12px;border:none;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;background:' + (x.talao ? '#f3f4f6;color:#374151' : '#15803d;color:white') + '">🧾 ' + (x.talao ? 'Repetir' : 'Talão') + '</button>' : '')
+      + '</div>';
+  });
+  if (lista.length > _histMax) out += '<button onclick="_histMais()" style="width:100%;padding:13px;margin:6px 0;background:white;color:#1e3a5f;border:2px solid #1e3a5f;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer">Mostrar mais (faltam ' + (lista.length - _histMax) + ')</button>';
   document.getElementById('saidas-hist-lista').innerHTML = out
-    || '<div style="padding:24px;text-align:center;color:#9ca3af;font-size:13px">' + (q ? 'Nenhuma saída com esse texto' : 'Ainda não há saídas sem encomenda') + '</div>';
+    || '<div style="padding:24px;text-align:center;color:#9ca3af;font-size:13px">' + (q ? 'Nenhuma saída com esse texto' : 'Ainda não há saídas aqui') + '</div>';
   _botaoSaidasEscolhidas();
 }
-window.abrirTalao = abrirTalao; window.abrirTalaoSaidas = abrirTalaoSaidas; window.enviarTalao = enviarTalao; window._talTotais = _talTotais;
-window.abrirSaidasSemEnc = abrirSaidasSemEnc; window.renderSaidasSemEnc = renderSaidasSemEnc; window._escolherSaida = _escolherSaida;
+window.abrirTalao = abrirTalao; window.abrirTalaoSaidas = abrirTalaoSaidas; window.abrirTalaoEncomenda = abrirTalaoEncomenda;
+window.enviarTalao = enviarTalao; window._talTotais = _talTotais; window.abrirHistSaidas = abrirHistSaidas; window.renderHistSaidas = renderHistSaidas;
+window._histFiltrar = _histFiltrar; window._histMais = _histMais; window._escolherSaida = _escolherSaida;
 
 function _renderExpDet(exp) {
   var editable = (exp.estado==='pronta');
@@ -30679,8 +31194,9 @@ function _renderExpDet(exp) {
       var pts = l.validade.split('/');
       if (pts.length===3) valISO = pts[2]+'-'+pts[1]+'-'+pts[0];
     }
-    var camDisplay = l.camara ? 'C'+l.camara : (l.lote ? '\u26a0 Sem câmara' : '?');
-    var camColor   = l.camara ? '#0369a1' : '#f97316';
+    var ehRQ = _artigoEhRequeijao(l.artigo);   // o requeijão não passa por câmara
+    var camDisplay = l.camara ? 'C'+l.camara : ehRQ ? 'Requeijão' : (l.lote ? '\u26a0 Sem câmara' : '?');
+    var camColor   = (l.camara || ehRQ) ? '#0369a1' : '#f97316';
 
     var internalBlock = '';
     if (!haLote) {
@@ -31180,7 +31696,10 @@ function finalizarExpedicao() {
         l.kg = null;
         l.vendaUnidade = true;
       } else if (kgVal !== '') {
-        l.kg = parseFloat(kgVal)||null;
+        // "4,5" tem de ser 4,5: o parseFloat parava na vírgula e gravava 4 kg.
+        var kgNum = Number(kgVal.replace(/\s|kg/gi, '').replace(',', '.'));
+        if (!(kgNum > 0)) { errosKg.push('Linha '+(i+1)+' ('+(l.artigo||'artigo')+') com peso inválido: ' + kgVal); return; }
+        l.kg = kgNum;
         l.vendaUnidade = false;
       } else {
         // Obrigatório
@@ -31230,6 +31749,14 @@ function finalizarExpedicao() {
   if (errosRot.length) {
     mostrarStatus('status-exp-det','\u26A0\uFE0F '+errosRot.join(' \xb7 '),'error');
     return;
+  }
+
+  // Requeijão a mais do que há em stock: avisa ANTES de registar seja o que for
+  var pedeRQ = exp.linhas.reduce(function (a, l) { return a + (_artigoEhRequeijao(l.artigo) ? (Number(l.qtd) || 0) : 0); }, 0);
+  if (pedeRQ > 0) {
+    var haRQ = getLotesRequeijaoStockFIFO().reduce(function (a, l) { return a + l.restante; }, 0);
+    if (pedeRQ > haRQ + 0.0001 && !confirm('⚠️ Requeijão: a encomenda leva ' + pedeRQ + ' un e só há ' + (Math.round(haRQ * 100) / 100)
+      + ' un em stock.\n\nSe continuar, só as que existem saem do stock. Confirme as quantidades e a produção.\n\nFinalizar mesmo assim?')) return;
   }
 
   // ── Requeijão: registar saída no stock FIFO do requeijão (lotes A/B) ──
@@ -31307,6 +31834,7 @@ function finalizarExpedicao() {
   _atualizarBadgeExp();
   enviarParaCloud({operacao:'expedicao',exp:exp});
   var msg = '\u2713 Expedição finalizada!';
+  avisos = avisos.concat(avisosRQ);
   if (avisos.length) msg += ' (\u26A0\uFE0F '+avisos.join('; ')+')';
   mostrarStatus('status-exp-det', msg, 'success');
   setTimeout(function(){ _renderExpDet(exp); }, 600);
