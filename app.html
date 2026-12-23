@@ -1221,7 +1221,7 @@ body.sem-ajuda .ajuda{display:none!important}
       <input type="text" id="art-filtro" placeholder="🔎 Procurar artigo..." oninput="renderizarArtigos()" autocomplete="off" style="width:100%;padding:10px;border:2px solid #e5e7eb;border-radius:10px;font-size:14px;box-sizing:border-box;margin-bottom:10px">
       <div id="artigos-lista" style="margin-bottom:16px"></div>
 
-      <div style="display:flex;gap:8px;margin-top:4px"><button class="btn-back" onclick="irPara('screen-home')" style="flex:1">← Voltar</button><button class="btn-back" onclick="irPara('screen-home')" style="width:48px;flex-shrink:0;font-size:18px;padding:10px">🏠</button></div>
+      <div style="display:flex;gap:8px;margin-top:4px"><button class="btn-back" onclick="voltarPagina()" style="flex:1">← Voltar</button><button class="btn-back" onclick="irPara('screen-home')" style="width:48px;flex-shrink:0;font-size:18px;padding:10px">🏠</button></div>
     </div>
 
     <!-- ══════════════════════════════════════════ -->
@@ -1264,7 +1264,7 @@ body.sem-ajuda .ajuda{display:none!important}
       <input type="text" id="cli-filtro" placeholder="🔎 Procurar cliente..." oninput="renderizarClientes()" autocomplete="off" style="width:100%;padding:10px;border:2px solid #e5e7eb;border-radius:10px;font-size:14px;box-sizing:border-box;margin-bottom:10px">
       <div id="clientes-lista" style="margin-bottom:16px"></div>
 
-      <div style="display:flex;gap:8px;margin-top:4px"><button class="btn-back" onclick="irPara('screen-home')" style="flex:1">← Voltar</button><button class="btn-back" onclick="irPara('screen-home')" style="width:48px;flex-shrink:0;font-size:18px;padding:10px">🏠</button></div>
+      <div style="display:flex;gap:8px;margin-top:4px"><button class="btn-back" onclick="voltarPagina()" style="flex:1">← Voltar</button><button class="btn-back" onclick="irPara('screen-home')" style="width:48px;flex-shrink:0;font-size:18px;padding:10px">🏠</button></div>
     </div>
 
     <!-- ══════════════════════════════════════════ -->
@@ -1347,7 +1347,7 @@ body.sem-ajuda .ajuda{display:none!important}
         <div id="emb-consumos-lista" style="margin-bottom:16px"></div>
       </div>
 
-      <div style="display:flex;gap:8px;margin-top:4px"><button class="btn-back" onclick="irPara('screen-home')" style="flex:1">← Voltar</button><button class="btn-back" onclick="irPara('screen-home')" style="width:48px;flex-shrink:0;font-size:18px;padding:10px">🏠</button></div>
+      <div style="display:flex;gap:8px;margin-top:4px"><button class="btn-back" onclick="voltarPagina()" style="flex:1">← Voltar</button><button class="btn-back" onclick="irPara('screen-home')" style="width:48px;flex-shrink:0;font-size:18px;padding:10px">🏠</button></div>
     </div>
 
     <!-- ══════════════════════════════ -->
@@ -1797,7 +1797,7 @@ body.sem-ajuda .ajuda{display:none!important}
 
       <div class="status" id="status-pq-curso"></div>
       <button class="btn-primary" style="background:#15803d;font-size:16px" onclick="concluirProducaoQueijo()">✓ Concluir Produção</button>
-      <button class="btn-back" onclick="irPara('screen-prod-queijo')">← Voltar à lista</button>
+      <button class="btn-back" onclick="voltarPagina()">← Voltar à lista</button>
     </div>
 
     <!-- ══════════════════════════════════════════ -->
@@ -1976,7 +1976,7 @@ body.sem-ajuda .ajuda{display:none!important}
         <button onclick="exportarEntradasSoro('download')" style="flex:1;padding:12px 6px;background:#15803d;color:white;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer">⬇️ Download</button>
       </div>
 
-      <div style="display:flex;gap:8px;margin-top:4px"><button class="btn-back" onclick="irPara('screen-prod-requeijao')" style="flex:1">← Voltar</button><button class="btn-back" onclick="irPara('screen-home')" style="width:48px;flex-shrink:0;font-size:18px;padding:10px">🏠</button></div>
+      <div style="display:flex;gap:8px;margin-top:4px"><button class="btn-back" onclick="voltarPagina()" style="flex:1">← Voltar</button><button class="btn-back" onclick="irPara('screen-home')" style="width:48px;flex-shrink:0;font-size:18px;padding:10px">🏠</button></div>
     </div>
 
     <!-- ══════════════════════════════════════════ -->
@@ -2003,7 +2003,7 @@ body.sem-ajuda .ajuda{display:none!important}
         <button onclick="exportarSubprodutosRQ('download')" style="flex:1;padding:12px 6px;background:#15803d;color:white;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer">⬇️ Download</button>
       </div>
 
-      <div style="display:flex;gap:8px;margin-top:4px"><button class="btn-back" onclick="irPara('screen-prod-requeijao')" style="flex:1">← Voltar</button><button class="btn-back" onclick="irPara('screen-home')" style="width:48px;flex-shrink:0;font-size:18px;padding:10px">🏠</button></div>
+      <div style="display:flex;gap:8px;margin-top:4px"><button class="btn-back" onclick="voltarPagina()" style="flex:1">← Voltar</button><button class="btn-back" onclick="irPara('screen-home')" style="width:48px;flex-shrink:0;font-size:18px;padding:10px">🏠</button></div>
     </div>
 
     <!-- ══════════════════════════════════════════ -->
@@ -2075,7 +2075,7 @@ body.sem-ajuda .ajuda{display:none!important}
         <button onclick="exportarRelatorioSaidas('download',{escopo:'requeijao'})" style="flex:1;padding:12px 6px;background:#15803d;color:white;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer">⬇️ Download</button>
       </div>
 
-      <div style="display:flex;gap:8px;margin-top:4px"><button class="btn-back" onclick="irPara('screen-prod-requeijao')" style="flex:1">← Voltar</button><button class="btn-back" onclick="irPara('screen-home')" style="width:48px;flex-shrink:0;font-size:18px;padding:10px">🏠</button></div>
+      <div style="display:flex;gap:8px;margin-top:4px"><button class="btn-back" onclick="voltarPagina()" style="flex:1">← Voltar</button><button class="btn-back" onclick="irPara('screen-home')" style="width:48px;flex-shrink:0;font-size:18px;padding:10px">🏠</button></div>
     </div>
 
     <!-- ══════════════════════════════════════════ -->
@@ -2216,7 +2216,7 @@ body.sem-ajuda .ajuda{display:none!important}
       <div class="section-title">Estado das Câmaras — toque para ver</div>
       <div class="camaras-resumo" id="resumoCamaras"></div>
       <div style="margin-top:20px">
-        <button class="btn-back" onclick="irPara('screen-home')">← Voltar ao Início</button>
+        <button class="btn-back" onclick="voltarPagina()">← Voltar</button>
       </div>
     </div>
 
@@ -2227,7 +2227,7 @@ body.sem-ajuda .ajuda{display:none!important}
       <div class="section-title">Lotes na câmara</div>
       <div id="camara-detalhe-lista"></div>
       <div style="margin-top:12px;display:flex;gap:8px">
-        <button class="btn-back" style="flex:1" onclick="irPara('screen-cura')">← Voltar</button>
+        <button class="btn-back" style="flex:1" onclick="voltarPagina()">← Voltar</button>
         <button class="btn-back" onclick="irPara('screen-home')" style="width:48px;flex-shrink:0;font-size:18px;padding:10px">🏠</button>
       </div>
     </div>
@@ -2283,7 +2283,7 @@ body.sem-ajuda .ajuda{display:none!important}
       </div>
       <div class="form-group" style="margin-top:2px;margin-bottom:10px"><label>Observa&#231;&#245;es (opcional)</label><textarea id="lavagem-fim-obs" rows="2" placeholder="Notas, anomalias..." style="width:100%;padding:10px;border:2px solid var(--cinza);border-radius:10px;font-size:14px;font-family:inherit;box-sizing:border-box"></textarea></div>
       <button class="btn-primary" style="background:#15803d" onclick="confirmarFimLavagem()">✓ Concluir Lavagem</button>
-      <button class="btn-back" onclick="irPara('screen-lavagem-em-curso')">← Voltar</button>
+      <button class="btn-back" onclick="voltarPagina()">← Voltar</button>
       <div class="status" id="status-lavagem-fim"></div>
     </div>
 
@@ -2299,7 +2299,7 @@ body.sem-ajuda .ajuda{display:none!important}
         <button class="camara-btn" style="border-color:#d97706;background:#fffbeb" onclick="escolherEntradaCamara(4)"><span class="cb-num" style="color:#92400e">4</span></button>
         <button class="camara-btn" style="border-color:#7f1d1d;background:#fff1f2" onclick="escolherEntradaCamara(5)"><span class="cb-num" style="color:#7f1d1d">5</span></button>
       </div>
-      <div style="display:flex;gap:8px;margin-top:4px"><button class="btn-back" onclick="irPara('screen-cura')" style="flex:1">← Voltar</button></div>
+      <div style="display:flex;gap:8px;margin-top:4px"><button class="btn-back" onclick="voltarPagina()" style="flex:1">← Voltar</button></div>
     </div>
 
     <!-- ENTRADAS C1/C2 -->
@@ -2394,7 +2394,7 @@ body.sem-ajuda .ajuda{display:none!important}
       </div>
       <div id="sel-camara-lav-lista"></div>
       <div style="margin-top:12px">
-        <button class="btn-back" onclick="irPara('screen-cura')">← Voltar</button>
+        <button class="btn-back" onclick="voltarPagina()">← Voltar</button>
       </div>
     </div>
 
@@ -2418,7 +2418,7 @@ body.sem-ajuda .ajuda{display:none!important}
         <button class="btn-primary" style="background:#7c3aed" onclick="pmConfirmar()">&#10003; Criar Lote</button>
       </div>
       <div class="status" id="status-prod-manual"></div>
-      <div style="margin-top:8px"><button class="btn-back" onclick="irPara('screen-home')">&#8592; Voltar</button></div>
+      <div style="margin-top:8px"><button class="btn-back" onclick="voltarPagina()">&#8592; Voltar</button></div>
     </div>
 
     <div class="screen" id="screen-enc-email">
@@ -2482,7 +2482,7 @@ body.sem-ajuda .ajuda{display:none!important}
           <span>🏷️</span><span>RESUMO DE RÓTULOS</span>
         </button>
       </div>
-      <div style="margin-top:8px"><button class="btn-back" onclick="irPara('screen-enc-hub')">&#8592; Voltar</button></div>
+      <div style="margin-top:8px"><button class="btn-back" onclick="voltarPagina()">&#8592; Voltar</button></div>
     </div>
 
     <!-- ══════════════════════════════ -->
@@ -2501,7 +2501,7 @@ body.sem-ajuda .ajuda{display:none!important}
       </div>
       <div id="exp-det-corpo"></div>
       <div id="exp-det-botoes" style="margin-top:14px"></div>
-      <div style="margin-top:8px"><button class="btn-back" onclick="abrirExpedicao()">&#8592; Voltar</button></div>
+      <div style="margin-top:8px"><button class="btn-back" onclick="voltarPagina()">&#8592; Voltar</button></div>
       <div class="status" id="status-exp-det"></div>
     </div>
 
@@ -2534,6 +2534,8 @@ body.sem-ajuda .ajuda{display:none!important}
           <span class="icon">📤</span>SAÍDAS SEM ENCOMENDA
         </button>
       </div>
+
+      <button onclick="abrirSaidasSemEnc()" style="width:100%;padding:14px 12px;margin-bottom:10px;background:white;color:#92400e;border:2px solid #fbbf24;border-radius:14px;font-size:14px;font-weight:800;cursor:pointer">🧾 HISTÓRICO DE SAÍDAS SEM ENCOMENDA</button>
 
       <!-- Linha 2: Expedição (destaque) -->
       <div style="margin-bottom:10px">
@@ -2578,15 +2580,27 @@ body.sem-ajuda .ajuda{display:none!important}
       </div>
 
       <div style="display:flex;gap:8px;margin-top:4px">
-        <button class="btn-back" onclick="irPara('screen-home')" style="flex:1">← Voltar</button>
+        <button class="btn-back" onclick="voltarPagina()" style="flex:1">← Voltar</button>
       </div>
     </div>
 
     <!-- SAÍDAS: ESCOLHER CÂMARA 4 ou 5 -->
     <!-- ══════════════════════════════ -->
+    <!-- HISTÓRICO DE SAÍDAS SEM ENCOMENDA (com talão no escritório) -->
+    <div class="screen" id="screen-saidas-hist">
+      <div class="breadcrumb"><span class="bc-link" onclick="irPara('screen-home')">Início</span> <span>›</span> <span class="bc-link" onclick="irPara('screen-enc-hub')">Encomendas</span> <span>›</span> <strong>Saídas sem encomenda</strong></div>
+      <div class="step-badge saida">🧾 Histórico de saídas sem encomenda</div>
+      <input type="text" id="saidas-hist-q" oninput="renderSaidasSemEnc()" placeholder="Procurar cliente, lote ou data" autocomplete="off" style="width:100%;padding:12px;font-size:15px;border:2px solid #e5e7eb;border-radius:12px;box-sizing:border-box">
+      <div class="status" id="status-saidas-hist"></div>
+      <div id="saidas-hist-lista"></div>
+      <button id="saidas-hist-talao" onclick="abrirTalaoSaidas(Object.keys(_saidasEscolhidas))" style="display:none;position:sticky;bottom:10px;width:100%;padding:15px;margin:8px 0;background:#15803d;color:white;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)"></button>
+      <button class="btn-back" onclick="voltarPagina()">← Voltar</button>
+    </div>
+
     <div class="screen" id="screen-saida-camara">
       <div class="breadcrumb"><span class="bc-link" onclick="irPara('screen-home')">Início</span> <span>›</span> <strong>Saídas</strong></div>
       <div class="step-badge saida">📤 Saída de lote</div>
+      <button onclick="abrirSaidasSemEnc()" style="width:100%;padding:13px;margin-bottom:14px;background:white;color:#92400e;border:2px solid #fbbf24;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer">🧾 Ver histórico de saídas sem encomenda</button>
       <div class="section-title">Selecionar Câmara de Saída</div>
       <div class="camara-btns" style="grid-template-columns:1fr 1fr">
         <button class="camara-btn" style="border-color:#d97706;background:#fffbeb" onclick="escolherSaidaCamara(4)"><span class="cb-num" style="color:#92400e">4</span></button>
@@ -3019,7 +3033,7 @@ body.sem-ajuda .ajuda{display:none!important}
       <div style="display:flex;gap:8px;margin-bottom:12px">
         <button onclick="gerarRelatorioLote('print')" style="flex:1;padding:12px;background:#1e3a5f;color:white;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer">🖨️ Imprimir</button>
         <button onclick="gerarRelatorioLote('xlsx')" style="flex:1;padding:12px;background:#15803d;color:white;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer">📊 Excel</button>
-        <button onclick="irPara('screen-export')" style="width:48px;padding:12px;background:#f3f4f6;border:none;border-radius:10px;font-size:18px;cursor:pointer">←</button>
+        <button onclick="voltarPagina()" style="width:48px;padding:12px;background:#f3f4f6;border:none;border-radius:10px;font-size:18px;cursor:pointer">←</button>
       </div>
       <div id="rel-lote-corpo"></div>
     </div>
@@ -3179,7 +3193,7 @@ body.sem-ajuda .ajuda{display:none!important}
       </div>
       <div id="status-descongel" class="status"></div>
       <button class="btn-primary" style="background:#0e7490" onclick="registarDescongelacao()">🌡️ Confirmar Descongelação</button>
-      <button class="btn-back" onclick="irPara('screen-descongel-lista')" style="margin-top:8px">← Voltar</button>
+      <button class="btn-back" onclick="voltarPagina()" style="margin-top:8px">← Voltar</button>
     </div>
 
     <!-- CONGELAÇÃO: LISTA DE LOTES DA C4 -->
@@ -3700,8 +3714,19 @@ function irPara(id) {
   }
   var _antes = _navCurrent;
   var _saiuDaProducao = _emProducaoAberta() && ECRAS_DE_PRODUCAO.indexOf(id) < 0;
-  if (id !== _navCurrent) {
-    _navStack.push(_navCurrent);
+  // Ir para um ecrã por onde já se passou é VOLTAR a ele: corta-se o caminho
+  // até lá. Antes juntava-se sempre mais um passo, e dois "Voltar" seguidos
+  // andavam para a frente e para trás entre os mesmos dois ecrãs.
+  if (document.getElementById(id)) {
+    if (id === 'screen-home' || id === 'screen-login') _navStack = [];
+    else if (id !== _navCurrent) {
+      var _ja = _navStack.lastIndexOf(id);
+      if (_ja >= 0) _navStack.length = _ja;
+      else if (_navCurrent !== 'screen-login') {
+        _navStack.push(_navCurrent);
+        if (window._guardarPassoVoltar) window._guardarPassoVoltar();
+      }
+    }
   }
   _navCurrent = id;
   // Saiu da produção: agora já se pode receber o que ficou à espera.
@@ -3753,14 +3778,62 @@ function irPara(id) {
   }, 0);
 }
 
+// Formulários já tratados: ao voltar não se cai outra vez dentro deles,
+// senão bastava um toque para registar a mesma coisa duas vezes.
+var _NAV_NAO_REABRIR = ['screen-login', 'screen-pq-registo', 'screen-prq-registo', 'screen-saida-form',
+  'screen-entrada-form-lote', 'screen-cong-form', 'screen-descongel-form', 'screen-transferencia', 'screen-lavagem-fim'];
+
+// "Voltar" vai sempre para o menu ou submenu de onde se veio.
 function voltarPagina() {
-  if (_navStack.length === 0) { irPara('screen-home'); return; }
-  var prev = _navStack.pop();
-  _navCurrent = prev;
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(prev).classList.add('active');
-  window.scrollTo(0, 0);
+  var prev = null;
+  while (_navStack.length) {
+    var p = _navStack.pop();
+    if (p !== _navCurrent && _NAV_NAO_REABRIR.indexOf(p) < 0 && document.getElementById(p)) { prev = p; break; }
+  }
+  if (!prev) { irPara('screen-home'); return; }
+  // O ecrã mostra-se pelo caminho normal (permissões, receção adiada), mas
+  // sem contar como mais um passo em frente.
+  _navStack.push(prev);
+  irPara(prev);
+  setTimeout(function () {
+    try {
+      if (prev === 'screen-expedicao') _renderExpedicao();
+      else if (prev === 'screen-saida-lotes') renderizarLotesSaida();
+      else if (prev === 'screen-saidas-hist') renderSaidasSemEnc();
+    } catch (e) {}
+  }, 0);
 }
+
+// O botão de voltar do próprio telemóvel ou tablet faz o mesmo que o "Voltar"
+// do ecrã, em vez de fechar a app.
+(function () {
+  function visivel(b) { return b && b.offsetParent !== null; }
+  function guardar() { try { history.pushState({ lc: 1 }, ''); } catch (e) {} }
+  // Um passo no histórico do browser por cada passo em frente na app. É feito
+  // no toque do utilizador porque o Chrome ignora os que não vêm de um toque.
+  window._guardarPassoVoltar = guardar;
+  window.addEventListener('popstate', function () {
+    var abertas = Array.prototype.filter.call(document.querySelectorAll('body > div'), function (d) {
+      var c = getComputedStyle(d);
+      return c.position === 'fixed' && c.display !== 'none' && d.offsetWidth >= innerWidth * .9 && d.offsetHeight >= innerHeight * .9;
+    });
+    if (abertas.length) {
+      // Janela aberta por cima: fecha-se pelo botão dela
+      var f = Array.prototype.filter.call(abertas[abertas.length - 1].querySelectorAll('button'), function (b) {
+        return visivel(b) && /fechar|cancelar|^\s*[✕×✖]\s*$/i.test(b.textContent);
+      }).pop();
+      if (f) f.click();
+      guardar();   // continua no mesmo ecrã: o passo gasto volta a contar
+      return;
+    }
+    if (_navCurrent === 'screen-home' || _navCurrent === 'screen-login') { history.back(); return; }
+    var tela = document.getElementById(_navCurrent);
+    var b = tela && Array.prototype.filter.call(tela.querySelectorAll('.btn-back'), function (x) {
+      return visivel(x) && /voltar/i.test(x.textContent);
+    })[0];
+    if (b) b.click(); else voltarPagina();
+  });
+})();
 
 // ===
 // RESUMO PRINCIPAL
@@ -4795,6 +4868,7 @@ function confirmarSaida() {
     if (_posDiv) {
       // Construir dados desta saída para o guia
       var _saidaData = {
+        id: reg.id,
         lote: nomeLote,
         camara: camaraAtual,
         qtd: qtd,
@@ -4807,6 +4881,7 @@ function confirmarSaida() {
 
       var btns = '<div style="background:#f0fdf4;border:2px solid #86efac;border-radius:12px;padding:10px;margin-bottom:8px">'
         + '<div style="font-size:12px;font-weight:800;color:#15803d;margin-bottom:10px">\u2705 Sa\xedda registada!</div>'
+        + '<button onclick="abrirTalaoSaidas([_ultimaSaidaAvulsa.id])" style="display:block;width:100%;padding:14px;background:#15803d;color:white;border:none;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;margin-bottom:6px">🧾 Imprimir talão no escritório</button>'
         + '<button onclick="_imprimirGuiaSaidaAvulsa()" style="display:block;width:100%;padding:12px;background:#1e3a5f;color:white;border:none;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;margin-bottom:6px">\ud83d\udda8\ufe0f Imprimir / Guardar PDF</button>'
         + '<button onclick="_emailGuiaSaidaAvulsa()" style="display:block;width:100%;padding:12px;background:#0369a1;color:white;border:none;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;margin-bottom:6px">\ud83d\udce7 Enviar por Email</button>'
         + '</div>'
@@ -7702,7 +7777,16 @@ async function sincronizarTudo() {
       }
     }
 
-    setSyncMeta(metaDepois);
+    // "metaDepois" é uma fotografia tirada ANTES do envio. Gravá-la aqui
+    // apagava a marca do que se fez enquanto o envio decorria: a saída feita
+    // nesses segundos deixava de estar "por enviar" e a cópia antiga do
+    // servidor repunha o stock. Parte-se do que está marcado AGORA e só se
+    // retira o que subiu e não voltou a mudar entretanto.
+    var _metaJa = getSyncMeta();
+    enviadas.forEach(function (k) {
+      if (metaDepois[k] === undefined && _metaJa[k] === meta[k]) delete _metaJa[k];
+    });
+    setSyncMeta(_metaJa);
     _guardarFalhasSync(falhas);
     try { if (_luz) _luz.release(); } catch (eW2) {}
     if (okAlguma) localStorage.removeItem('lc_pendentes_v1');
@@ -8095,7 +8179,7 @@ var _pullEmCurso = false;
 //  Agora pergunta-se primeiro só as datas (poucos bytes). Se nada mudou
 //  no servidor desde a última vez, não se pede mais nada.
 // ═══════════════════════════════════════════════════════════════════════
-var APP_VERSAO = '2026-11-08 \u00b7 77';
+var APP_VERSAO = '2026-12-23 \u00b7 79';
 var APP_BUILD  = '2026-11-08T14:00:00Z';
 
 // ════════════════════════════════════════════════════════════════════════
@@ -20283,6 +20367,7 @@ const SCREEN_PERMISSOES = {
   'screen-entrada-camara': 'cura',
   'screen-enc-hub': 'encomendas',
   'screen-enc-lista': 'encomendas',
+  'screen-saidas-hist': 'encomendas',
   'screen-enc-nova': 'criar-enc',
   'screen-export': 'ver-relatorios',
   'screen-admin': 'admin',
@@ -25639,7 +25724,7 @@ function abrirDetalhesCamara(num) {
 }
 
 function voltarDetalhesCamara() {
-  irPara('screen-camara-detalhe');
+  voltarPagina();
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -28169,6 +28254,8 @@ function getExpedicoes() {
 }
 function salvarExpedicoes(arr) {
   localStorage.setItem('lc_expedicoes_v1', JSON.stringify(arr));
+  // Sem esta marca a expedição ficava só no aparelho onde foi feita.
+  marcarModificado('lc_expedicoes_v1');
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -28990,6 +29077,7 @@ function _verificarValidadesPrep() {
 
 
 function _mostrarOpcoesSaida(enc) {
+  var _expTal = getExpedicoes().filter(function (e) { return e.encId === enc.id && e.estado === 'expedida'; }).pop() || null;
   var old = document.getElementById('modal-opcoes-saida');
   if (old) old.remove();
   var panel = document.createElement('div');
@@ -29003,6 +29091,7 @@ function _mostrarOpcoesSaida(enc) {
         '<div style="font-size:13px;color:#6b7280;margin-top:4px">Sa\xedda de c\xe2mara registada</div>',
       '</div>',
       '<div style="font-size:12px;font-weight:800;text-transform:uppercase;color:#6b7280;margin-bottom:10px;text-align:center">Enviar Guia</div>',
+      (_expTal ? '<button onclick="abrirTalao(\''+_expTal.id+'\')" style="display:block;width:100%;padding:14px;background:#15803d;color:white;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;margin-bottom:10px">🧾 Talão no escritório</button>' : ''),
       '<button onclick="_imprimirGuia(\''+enc.id+'\')" style="display:block;width:100%;padding:14px;background:#1e3a5f;color:white;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;margin-bottom:10px">\ud83d\udda8\ufe0f Imprimir / Guardar PDF</button>',
       '<button onclick="_enviarEmailPDF(\''+enc.id+'\')" style="display:block;width:100%;padding:14px;background:#0369a1;color:white;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;margin-bottom:10px">\ud83d\udce7 Enviar por Email (qualidade@lactoceleiro.pt)</button>',
       '<button onclick="_fecharOpcoesSaida()" style="display:block;width:100%;padding:12px;background:#f3f4f6;border:none;border-radius:12px;font-size:14px;cursor:pointer;color:#374151">Fechar sem enviar</button>',
@@ -30311,6 +30400,271 @@ function abrirExpDetalhe(id) {
   irPara('screen-exp-detalhe');
 }
 
+// ════════════════════════════════════════════════════════════════
+// TALÃO NO ESCRITÓRIO
+// Um browser não fala com a impressora de talões. Aqui só se guarda o
+// PEDIDO dentro da própria expedição (exp.talao); a sincronização leva-o ao
+// servidor e o Excel dos talões, aberto no PC do escritório, vai buscá-lo,
+// imprime e regista a venda no histórico para faturar.
+// ════════════════════════════════════════════════════════════════
+function _talNum(v) {
+  var t = String(v == null ? '' : v).replace(/\s|€/g, '');
+  if (t === '') return null;
+  if (t.indexOf(',') >= 0) t = t.replace(/\./g, '').replace(',', '.');
+  if (!/^\d+(\.\d+)?$/.test(t)) return NaN;
+  return parseFloat(t);
+}
+function _talEur(v) { return (Math.round(v * 100) / 100).toFixed(2).replace('.', ',') + ' €'; }
+// Último preço usado neste cliente para este artigo, na mesma unidade.
+function _talUltimoPreco(cliente, artigo, un) {
+  var melhor = null, quando = '';
+  getExpedicoes().forEach(function (e) {
+    if (!e.talao || _norm(e.talao.cliente) !== _norm(cliente)) return;
+    (e.talao.linhas || []).forEach(function (l) {
+      if (_norm(l.artigo) !== _norm(artigo) || l.un !== un || l.preco == null) return;
+      if (String(e.talao.pedidoEm) >= quando) { quando = String(e.talao.pedidoEm); melhor = l.preco; }
+    });
+  });
+  return melhor;
+}
+
+// O que se está a tratar no ecrã: uma expedição, ou saídas sem encomenda.
+var _talCtx = null;
+
+function _talValidade(v) {
+  var t = String(v || '');
+  var m = t.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? m[3] + '/' + m[2] + '/' + m[1] : t;
+}
+// Saídas de câmara feitas em "Saídas sem encomenda". As das encomendas e
+// expedições também estão no histórico, mas não trazem o campo clienteManual.
+function _saidasSemEnc() {
+  return getHistorico().filter(function (h) {
+    return h && h.operacao === 'saida' && !h.encomendaId && h.id != null
+      && Object.prototype.hasOwnProperty.call(h, 'clienteManual');
+  });
+}
+function _vendaDaSaida(histId) {
+  return getExpedicoes().find(function (e) {
+    return e.estado === 'avulsa' && (e.saidas || []).indexOf(String(histId)) >= 0;
+  }) || null;
+}
+function _artigoDaSaida(h) {
+  var nomes = { ovelha: 'Queijo de Ovelha', cabra: 'Queijo de Cabra', dop: 'Queijo DOP', requeijao: 'Requeijão' };
+  return h.artigo || nomes[_tipoDoLote(h.lote)] || '';
+}
+
+// Talão de uma expedição
+function abrirTalao(expId) {
+  var exp = getExpedicoes().find(function (e) { return e.id === expId; });
+  if (!exp) return;
+  if (exp.estado !== 'expedida') { alert('Finalize primeiro a expedição.'); return; }
+  _talCtx = { id: exp.id, avulsa: false, nr: String(exp.nr == null ? '' : exp.nr), cliente: exp.cliente || '',
+    data: String(exp.dataExpedicao || exp.dataCriacao || ''), linhas: exp.linhas || [], talao: exp.talao || null };
+  _talDesenhar();
+}
+
+// Talão de uma ou mais saídas sem encomenda
+function abrirTalaoSaidas(ids) {
+  ids = (ids || []).map(String);
+  if (!ids.length) return;
+  // Se uma delas já tem talão, abre-se essa venda inteira para corrigir ou repetir
+  var ven = null;
+  ids.forEach(function (id) { ven = ven || _vendaDaSaida(id); });
+  if (ven) {
+    if (ids.some(function (id) { return ven.saidas.indexOf(id) < 0; })) {
+      alert('Uma das saídas escolhidas já tem talão. Escolha só as que ainda não têm.');
+      return;
+    }
+    _talCtx = { id: ven.id, avulsa: true, nr: ven.talao.nr, cliente: ven.talao.cliente, data: ven.talao.dataExpedicao,
+      saidas: ven.saidas, talao: ven.talao,
+      linhas: ven.talao.linhas.map(function (l) { return Object.assign({}, l, { vendaUnidade: false }); }) };
+    _talDesenhar();
+    return;
+  }
+  var hs = _saidasSemEnc().filter(function (h) { return ids.indexOf(String(h.id)) >= 0; });
+  if (!hs.length) { alert('Não encontrei esta saída no histórico.'); return; }
+  hs.sort(function (a, b) { return String(a.data) < String(b.data) ? -1 : 1; });
+  _talCtx = { id: 'ven_' + hs[0].id, avulsa: true, nr: (hs.find(function (h) { return h.encPapel; }) || {}).encPapel || '',
+    cliente: (hs.find(function (h) { return h.clienteManual; }) || {}).clienteManual || '',
+    data: String(hs[0].data || ''), saidas: hs.map(function (h) { return String(h.id); }), talao: null,
+    linhas: hs.map(function (h) {
+      return { artigo: _artigoDaSaida(h), lote: h.lote || '', validade: _talValidade(h.validade),
+        qtd: h.qtdSaida || h.qtd || 0, caixas: 0, kg: h.kg || null, vendaUnidade: false };
+    }) };
+  _talDesenhar();
+}
+
+function _talDesenhar() {
+  var x = _talCtx, t = x.talao;
+  var old = document.getElementById('modal-talao'); if (old) old.remove();
+  var cx = 'padding:11px;font-size:16px;font-weight:700;border:2px solid #e5e7eb;border-radius:10px;box-sizing:border-box;background:white;color:#1e3a5f';
+  var h = '<div style="background:white;border-radius:20px;padding:20px;width:100%;max-width:440px;max-height:90vh;overflow-y:auto;box-sizing:border-box">'
+    + '<div style="font-size:17px;font-weight:900;color:#1e3a5f">🧾 Talão no escritório</div>'
+    + '<div style="font-size:13px;color:#6b7280;margin:2px 0 12px">' + (x.avulsa ? 'Saída sem encomenda' : '#' + _esc(x.nr) + ' — ' + _esc(x.cliente)) + '</div>';
+  if (t) h += '<div style="background:#fef3c7;color:#92400e;border-radius:10px;padding:10px;font-size:12px;font-weight:700;margin-bottom:12px">Já foi pedido em '
+    + _esc(t.pedidoFmt) + (t.por ? ' por ' + _esc(t.por) : '') + '. Se enviar outra vez, sai um talão novo e a venda é atualizada, não duplicada.</div>';
+  if (x.avulsa) {
+    h += '<label style="font-size:11px;font-weight:800;color:#6b7280;display:block;margin-bottom:4px">CLIENTE</label>'
+      + '<input id="tal-cliente" list="tal-clientes" autocomplete="off" placeholder="Nome do cliente" value="' + _esc(x.cliente) + '" style="width:100%;margin-bottom:12px;' + cx + '">'
+      + '<datalist id="tal-clientes">' + getClientes().map(function (c) { return '<option value="' + _esc(c.nome) + '">'; }).join('') + '</datalist>'
+      + '<datalist id="tal-artigos">' + getArtigos().map(function (a) { return '<option value="' + _esc(a.nome) + '">'; }).join('') + '</datalist>';
+  }
+  x.linhas.forEach(function (l, i) {
+    var temKg = !l.vendaUnidade && parseFloat(l.kg) > 0;
+    var un = temKg ? 'kg' : 'un', ant = null;
+    var tl = t && t.linhas ? t.linhas[i] : null;
+    if (tl && tl.lote === (l.lote || '')) { ant = tl.preco; if (temKg) un = tl.un; }
+    if (ant == null) ant = _talUltimoPreco(x.cliente, l.artigo, un);
+    h += '<div style="border:2px solid #e5e7eb;border-radius:12px;padding:12px;margin-bottom:8px">'
+      + (x.avulsa ? '<input id="tal-artigo-' + i + '" list="tal-artigos" autocomplete="off" placeholder="Artigo" value="' + _esc(l.artigo) + '" style="width:100%;margin-bottom:6px;' + cx + '">'
+                  : '<div style="font-size:14px;font-weight:800;color:#1e3a5f">' + _esc(l.artigo) + '</div>')
+      + '<div style="font-size:12px;color:#6b7280;margin:2px 0 8px">Lote ' + _esc(l.lote || '—') + ' · ' + (Number(l.qtd) || 0) + ' un'
+      + (temKg ? ' · ' + String(parseFloat(l.kg)).replace('.', ',') + ' kg' : '') + '</div>'
+      + '<div style="display:flex;align-items:center;gap:8px">'
+      + '<input id="tal-preco-' + i + '" type="text" inputmode="decimal" placeholder="Preço" oninput="_talTotais()" value="'
+      + (ant == null ? '' : String(ant).replace('.', ',')) + '" style="width:100px;' + cx + '">'
+      + '<select id="tal-un-' + i + '" onchange="_talTotais()" style="' + cx + ';font-size:14px">'
+      + (temKg ? '<option value="kg"' + (un === 'kg' ? ' selected' : '') + '>€/kg</option>' : '')
+      + '<option value="un"' + (un === 'un' ? ' selected' : '') + '>€/un</option></select>'
+      + '<span id="tal-valor-' + i + '" style="margin-left:auto;font-size:15px;font-weight:900;color:#1e3a5f"></span></div></div>';
+  });
+  h += '<div style="display:flex;justify-content:space-between;font-size:16px;font-weight:900;color:#1e3a5f;padding:8px 4px"><span>Total</span><span id="tal-total"></span></div>'
+    + '<div style="display:flex;align-items:center;gap:10px;margin:4px 4px 14px;font-size:13px;font-weight:700;color:#374151">Cópias'
+    + '<select id="tal-copias" style="padding:9px;font-size:15px;border:2px solid #e5e7eb;border-radius:10px"><option>1</option><option selected>2</option><option>3</option></select></div>'
+    + '<div id="tal-erro" style="display:none;background:#fee2e2;color:#b91c1c;border-radius:10px;padding:10px;font-size:13px;font-weight:700;margin-bottom:10px"></div>'
+    + '<button id="tal-enviar" onclick="enviarTalao()" style="width:100%;padding:15px;background:#15803d;color:white;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;margin-bottom:8px">🖨️ Enviar para o escritório</button>'
+    + '<button onclick="document.getElementById(\'modal-talao\').remove()" style="width:100%;padding:12px;background:#f3f4f6;color:#374151;border:none;border-radius:12px;font-size:14px;cursor:pointer">Fechar</button></div>';
+  var p = document.createElement('div');
+  p.id = 'modal-talao';
+  p.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10050;display:flex;align-items:center;justify-content:center;padding:16px';
+  p.innerHTML = h;
+  document.body.appendChild(p);
+  _talTotais();
+}
+
+// Lê o que está no ecrã. Devolve as linhas prontas a guardar.
+function _talLer() {
+  var r = { linhas: [], total: 0, falta: 0, invalido: 0 };
+  _talCtx.linhas.forEach(function (l, i) {
+    var un = document.getElementById('tal-un-' + i).value;
+    var q = un === 'kg' ? parseFloat(l.kg) : (Number(l.qtd) || 0);
+    var pr = _talNum(document.getElementById('tal-preco-' + i).value);
+    var art = document.getElementById('tal-artigo-' + i);
+    var valor = null;
+    if (pr === null) r.falta++;
+    else if (isNaN(pr)) { r.invalido++; pr = null; }
+    else { valor = Math.round(pr * q * 100) / 100; r.total += valor; }
+    r.linhas.push({ artigo: (art ? art.value.trim() : l.artigo) || '', lote: l.lote || '', validade: l.validade || '',
+      qtd: Number(l.qtd) || 0, caixas: Number(l.caixas) || 0,
+      kg: (!l.vendaUnidade && parseFloat(l.kg) > 0) ? parseFloat(l.kg) : null, un: un, preco: pr, valor: valor });
+  });
+  r.total = Math.round(r.total * 100) / 100;
+  return r;
+}
+function _talTotais() {
+  var r = _talLer();
+  r.linhas.forEach(function (l, i) {
+    document.getElementById('tal-valor-' + i).textContent = l.valor == null ? '—' : _talEur(l.valor);
+  });
+  document.getElementById('tal-total').textContent = (r.falta || r.invalido) ? '—' : _talEur(r.total);
+}
+
+function enviarTalao() {
+  var x = _talCtx, r = _talLer(), er = document.getElementById('tal-erro');
+  function erro(t) { er.textContent = t; er.style.display = 'block'; }
+  if (r.invalido) { erro('Há ' + r.invalido + ' preço(s) mal escrito(s). Use por exemplo 12,50.'); return; }
+  var cliente = x.cliente;
+  if (x.avulsa) {
+    cliente = document.getElementById('tal-cliente').value.trim();
+    if (!cliente) { erro('Escreva o nome do cliente. É preciso para faturar.'); return; }
+    if (r.linhas.some(function (l) { return !l.artigo; })) { erro('Falta o nome do artigo numa das linhas.'); return; }
+  }
+  if (r.falta && !confirm(r.falta + ' linha(s) sem preço. O talão sai sem esses valores e sem total.\n\nEnviar mesmo assim?')) return;
+
+  var exps = getExpedicoes();
+  var reg = exps.find(function (e) { return e.id === x.id; });
+  if (!reg && !x.avulsa) { erro('Esta expedição já não existe.'); return; }
+  if (!reg) {
+    // As linhas ficam só dentro do talão. Se fossem para "linhas", os mapas de
+    // stock e a rastreabilidade contavam a mesma saída duas vezes.
+    reg = { id: x.id, encId: null, nr: x.nr || 'S/ENC', cliente: cliente, artigo: '', obs: '', linhas: [], estado: 'avulsa',
+      saidas: x.saidas, dataCriacao: x.data || new Date().toISOString(), dataFormatada: dataHoje() };
+    exps.push(reg);
+  }
+  reg.cliente = cliente;
+  var ag = new Date(), cli = null;
+  try { cli = clientePorNome(cliente); } catch (e) {}
+  if (cli && _norm(cli.nome) !== _norm(cliente)) cli = null;   // só se for mesmo este cliente
+  reg.talao = {
+    id: 'tal_' + ag.getTime() + '_' + Math.random().toString(36).slice(2, 6),
+    pedidoEm: ag.toISOString(),
+    pedidoFmt: ag.toLocaleString('pt-PT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }),
+    por: (typeof _utilizadorAtual !== 'undefined' && _utilizadorAtual && _utilizadorAtual.nome) || '',
+    copias: parseInt(document.getElementById('tal-copias').value, 10) || 2,
+    nr: x.nr || '', cliente: cliente, nif: (cli && cli.nif) || '',
+    dataExpedicao: x.data || ag.toISOString(), linhas: r.linhas, total: r.falta ? null : r.total
+  };
+  salvarExpedicoes(exps);
+  try { agendarSync(300); } catch (e) {}
+  document.getElementById('modal-talao').remove();
+  var msg = '🧾 Talão pedido. Sai no escritório quando o Excel dos talões o receber.';
+  if (x.avulsa) {
+    _saidasEscolhidas = {};
+    mostrarStatus('status-saida', msg, 'success');
+    mostrarStatus('status-saidas-hist', msg, 'success');
+    if (_navCurrent === 'screen-saidas-hist') renderSaidasSemEnc();
+  } else {
+    if (_expDetId === reg.id) _renderExpDet(reg);
+    mostrarStatus('status-exp-det', msg, 'success');
+  }
+}
+
+// ── Histórico das saídas sem encomenda ──────────────────────────
+var _saidasEscolhidas = {};
+function abrirSaidasSemEnc() {
+  _saidasEscolhidas = {};
+  document.getElementById('saidas-hist-q').value = '';
+  document.getElementById('status-saidas-hist').className = 'status';
+  renderSaidasSemEnc();
+  irPara('screen-saidas-hist');
+}
+function _escolherSaida(id, sim) {
+  if (sim) _saidasEscolhidas[id] = true; else delete _saidasEscolhidas[id];
+  _botaoSaidasEscolhidas();
+}
+function _botaoSaidasEscolhidas() {
+  var n = Object.keys(_saidasEscolhidas).length, b = document.getElementById('saidas-hist-talao');
+  b.style.display = n ? 'block' : 'none';
+  b.textContent = '🧾 Um talão com ' + n + (n === 1 ? ' saída' : ' saídas');
+}
+function renderSaidasSemEnc() {
+  var q = _norm(document.getElementById('saidas-hist-q').value);
+  var M = 'ver-enc-expedidas';
+  var hs = _saidasSemEnc().filter(function (h) {
+    return !q || _norm([h.lote, h.clienteManual, h.encPapel, h.dataFormatada, h.obs].join(' ')).indexOf(q) >= 0;
+  }).sort(function (a, b) { return String(a.data) < String(b.data) ? 1 : -1; });
+  var dia = '', out = '';
+  hs.forEach(function (h) {
+    var d = _talValidade(String(h.data || '').slice(0, 10));
+    if (d !== dia) { dia = d; out += '<div style="font-size:12px;font-weight:800;color:#6b7280;margin:14px 2px 6px">' + _esc(d) + '</div>'; }
+    var v = _vendaDaSaida(h.id), id = _esc(String(h.id));
+    out += '<div style="background:white;border:2px solid ' + (v ? '#bbf7d0' : '#e5e7eb') + ';border-radius:14px;padding:12px;margin-bottom:8px;display:flex;gap:10px;align-items:center">'
+      + (v ? '' : '<input type="checkbox" aria-label="Escolher saída" onchange="_escolherSaida(\'' + id + '\',this.checked)"' + (_saidasEscolhidas[id] ? ' checked' : '') + ' style="width:22px;height:22px;flex-shrink:0">')
+      + '<div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:800;color:#1e3a5f">' + _esc(_dv(M, 'clientes', h.clienteManual || (h.encPapel ? 'Enc. papel ' + h.encPapel : 'Sem cliente'))) + '</div>'
+      + '<div style="font-size:12px;color:#6b7280;margin-top:2px">Lote ' + _esc(_dv(M, 'lotes', h.lote)) + ' · ' + _dv(M, 'unidades', h.qtdSaida || h.qtd || 0) + ' un'
+      + (h.kg ? ' · ' + _dv(M, 'pesos', String(h.kg).replace('.', ',')) + ' kg' : '') + ' · C' + _esc(h.camara) + '</div>'
+      + (h.obs ? '<div style="font-size:11px;color:#9ca3af;margin-top:2px">📝 ' + _esc(h.obs) + '</div>' : '')
+      + (v ? '<div style="font-size:11px;font-weight:700;color:#15803d;margin-top:2px">Talão pedido em ' + _esc(v.talao.pedidoFmt) + '</div>' : '') + '</div>'
+      + '<button onclick="abrirTalaoSaidas([\'' + id + '\'])" style="flex-shrink:0;padding:10px 12px;border:none;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;background:' + (v ? '#f3f4f6;color:#374151' : '#15803d;color:white') + '">🧾 ' + (v ? 'Repetir' : 'Talão') + '</button></div>';
+  });
+  document.getElementById('saidas-hist-lista').innerHTML = out
+    || '<div style="padding:24px;text-align:center;color:#9ca3af;font-size:13px">' + (q ? 'Nenhuma saída com esse texto' : 'Ainda não há saídas sem encomenda') + '</div>';
+  _botaoSaidasEscolhidas();
+}
+window.abrirTalao = abrirTalao; window.abrirTalaoSaidas = abrirTalaoSaidas; window.enviarTalao = enviarTalao; window._talTotais = _talTotais;
+window.abrirSaidasSemEnc = abrirSaidasSemEnc; window.renderSaidasSemEnc = renderSaidasSemEnc; window._escolherSaida = _escolherSaida;
+
 function _renderExpDet(exp) {
   var editable = (exp.estado==='pronta');
   var isAdmin  = temPermissao('admin');
@@ -30430,6 +30784,8 @@ function _renderExpDet(exp) {
     btns += '<button class="btn-primary" style="background:#15803d;font-size:15px;padding:16px;margin-bottom:8px" onclick="finalizarExpedicao()">\u2713 Finalizar e Expedir</button>'
           +'<button class="btn-primary" style="background:#6d28d9" onclick="voltarParaPrepararDoExp()">\u270e Reeditar Lotes</button>';
   } else {
+    btns += '<button class="btn-primary" style="background:#15803d;font-size:15px;padding:16px;margin-bottom:8px" onclick="abrirTalao(\''+xId+'\')">🧾 Imprimir talão no escritório</button>'
+          +(exp.talao ? '<div style="font-size:12px;color:#15803d;font-weight:700;text-align:center;margin-bottom:10px">Talão pedido em '+_esc(exp.talao.pedidoFmt)+(exp.talao.por?' por '+_esc(exp.talao.por):'')+'</div>' : '');
     btns += '<button class="btn-primary" style="background:#7c3aed" onclick="imprimirExpedicao(\''+xId+'\')">🖨️ Imprimir</button>'
           +'<button class="btn-primary" style="background:#15803d;margin-top:6px" onclick="expXLSX(\''+xId+'\')">📊 Exportar Excel</button>'
           +'<button class="btn-primary" style="background:#0891b2;margin-top:6px" onclick="emailEncomenda(\''+eId+'\')">📧 Email da Encomenda</button>';
@@ -31305,6 +31661,6 @@ setTimeout(function(){ _atualizarBadgeExp(); }, 1200);
           <button onclick="exportarEncomendas('download')" style="flex:1;padding:12px 6px;background:#15803d;color:white;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer">⬇️ Download</button>
         </div>
       </div>
-      <button class="btn-back" onclick="irPara('screen-home')" style="margin-top:8px">← Voltar ao Início</button>
+      <button class="btn-back" onclick="voltarPagina()" style="margin-top:8px">← Voltar</button>
     </div>
 
