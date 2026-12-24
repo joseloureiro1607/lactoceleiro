@@ -8374,7 +8374,7 @@ var _pullEmCurso = false;
 //  Agora pergunta-se primeiro só as datas (poucos bytes). Se nada mudou
 //  no servidor desde a última vez, não se pede mais nada.
 // ═══════════════════════════════════════════════════════════════════════
-var APP_VERSAO = '2026-12-23 \u00b7 91';
+var APP_VERSAO = '2026-12-23 \u00b7 92';
 var APP_BUILD  = '2026-11-08T14:00:00Z';
 
 // ════════════════════════════════════════════════════════════════════════
@@ -31783,15 +31783,22 @@ function guardarGuiaSP() {
   if (todas.some(function (x) { return x.id !== g.id && x.numero === g.numero; })) return erro('Já existe a guia ' + g.numero);
   var usados = _spGuiaDoLote(), rep = g.subs.filter(function (id) { return usados[id] && usados[id].id !== g.id; });
   if (rep.length) return erro('Há um lote que já saiu na guia ' + usados[rep[0]].numero);
-  var reg = _spMontar(Object.assign({}, g, { porVer: false }), tr, rc, q);
-  delete reg.qtdMao;
+  var ps = _spPartes(q), reg, regs = [];
+  if (ps.length > 1) {
+    if (g.id) return erro('O camião leva ' + SP_CAMIAO + ' L. Anule esta guia e faça-a de novo, para sair em ' + ps.length + ' viagens');
+    if (!confirm('São ' + q + ' L e o camião leva ' + SP_CAMIAO + ' L por viagem.\n\nFaço ' + ps.length + ' guias: ' + ps.join(' L + ') + ' L?')) return;
+  }
+  ps.forEach(function (x, k) {
+    var r = _spMontar(Object.assign({}, g, { porVer: false, parte: ps.length > 1 ? (k + 1) + ' de ' + ps.length : (g.parte || ''), id: g.id || 'gsp_' + Date.now() + (k ? '_' + k : ''), numero: k ? _spProximoNumero(g.data.slice(0, 4), regs.concat(todas)) : g.numero }), tr, rc, x);
+    delete r.qtdMao; regs.push(r);
+  });
+  reg = regs[0];
   // Matrícula nova fica logo guardada no transportador
   var cs = getContactosSP(), c = cs.find(function (x) { return x.id === tr.id; });
   if (c && _spMatriculas(c).indexOf(reg.matricula) < 0) { c.matriculas = _spMatriculas(c).concat(reg.matricula).join(', '); salvarContactosSP(cs); }
-  var i = todas.findIndex(function (x) { return x.id === reg.id; });
-  if (i >= 0) todas[i] = reg; else todas.unshift(reg);
+  regs.forEach(function (r) { var i = todas.findIndex(function (x) { return x.id === r.id; }); if (i >= 0) todas[i] = r; else todas.unshift(r); });
   salvarGuiasSP(todas);
-  _spG = null; voltarPagina(); setTimeout(renderGuiasSP, 30); _verGuias([reg]);
+  _spG = null; voltarPagina(); setTimeout(renderGuiasSP, 30); _verGuias(regs);
 }
 function anularGuiaSP(id) {
   var l = getGuiasSP(), g = l.find(function (x) { return x.id === id; }); if (!g) return;
@@ -31903,6 +31910,8 @@ var _MOD376 = 'UEsDBBQABgAIAAAAIQCwEm7VzgEAAA4JAAATAAgCW0NvbnRlbnRfVHlwZXNdLnhtb
 // ── Guia automática: cada lote de sorelho que sai da produção entra sozinho na guia do dia ───
 function _spAutoCfg() { return getContactosSP().find(function (c) { return c.id === 'sp_auto'; }) || { id: 'sp_auto', tipo: 'auto', ligado: false, saida: 'seguinte', transpId: '', matricula: '', recId: '' }; }
 function _spDiaSaida(prod, saida) { var d = new Date(prod + 'T12:00:00'); if (saida !== 'mesmo') d.setDate(d.getDate() + 1); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+var SP_CAMIAO = 4500;   // litros por viagem
+function _spPartes(q) { var p = []; while (q > SP_CAMIAO) { p.push(SP_CAMIAO); q = Math.round((q - SP_CAMIAO) * 10) / 10; } if (q > 0) p.push(q); return p; }
 var _spAutoAndar = false;
 function _spAuto() {
   var cfg = _spAutoCfg(); if (!cfg.ligado || _spAutoAndar) return;
@@ -31916,17 +31925,20 @@ function _spAuto() {
     gs.forEach(function (g) { if (!g.anulada || g.auto) (g.subs || []).forEach(function (id) { presos[id] = 1; }); });
     // Guias ainda não vistas acompanham as correções de quantidade
     gs.forEach(function (g, i) {
-      if (!g.auto || !g.porVer || g.anulada) return;
+      if (!g.auto || !g.porVer || g.anulada || g.parte) return;
       var q = Math.round(g.subs.reduce(function (a, id) { return a + ((porId[id] || {}).quantidade || 0); }, 0) * 10) / 10;
       if (q !== g.quantidade && q > 0) { gs[i] = _spMontar(g, g.transp, g.recetor, q); mudou = true; }
     });
     sub.filter(function (s) { return !presos[s.id] && s.quantidade > 0 && s.data && s.data >= (cfg.desde || '9999'); })
       .sort(function (a, b) { return a.data < b.data ? -1 : 1; }).forEach(function (s) {
-        var dia = _spDiaSaida(s.data, cfg.saida), i = gs.findIndex(function (g) { return g.auto && g.porVer && !g.anulada && g.data === dia; });
+        var dia = _spDiaSaida(s.data, cfg.saida), i = gs.findIndex(function (g) { return g.auto && g.porVer && !g.anulada && !g.parte && g.data === dia && g.quantidade + s.quantidade <= SP_CAMIAO; });
         if (i >= 0) { var g = Object.assign({}, gs[i], { subs: gs[i].subs.concat(s.id) }); gs[i] = _spMontar(g, g.transp, g.recetor, Math.round((g.quantidade + s.quantidade) * 10) / 10); }
         else {
+          var ps = _spPartes(s.quantidade);
+          ps.forEach(function (q, k) {
           var base = 'gsp_auto_' + dia, id = base, n = 2; while (gs.some(function (g) { return g.id === id; })) id = base + '_' + (n++);
-          gs.unshift(_spMontar({ id: id, numero: _spProximoNumero(dia.slice(0, 4), gs), data: dia, subs: [s.id], auto: true, porVer: true, acond: cfg.acond || 'granel', acondN: '', selado: '', selo: '', matricula: cfg.matricula, transpId: tr.id, recId: rc.id }, tr, rc, s.quantidade));
+          gs.unshift(_spMontar({ id: id, numero: _spProximoNumero(dia.slice(0, 4), gs), data: dia, subs: [s.id], parte: ps.length > 1 ? (k + 1) + ' de ' + ps.length : '', auto: true, porVer: true, acond: cfg.acond || 'granel', acondN: '', selado: '', selo: '', matricula: cfg.matricula, transpId: tr.id, recId: rc.id }, tr, rc, q));
+          });
         }
         mudou = true;
       });
